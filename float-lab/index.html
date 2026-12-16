@@ -27,12 +27,17 @@ button,a,label.ck,.opt{cursor:pointer}
 .mark{font-family:Rubik,sans-serif;font-weight:900;font-size:26px;color:var(--br);text-decoration:none;letter-spacing:-.5px;justify-self:center;display:flex;align-items:center;gap:8px}
 .mark svg{width:26px;height:26px}
 .top .left{font-size:13px;color:var(--mute);line-height:1.3}
+.top .link3d{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;color:var(--br);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background-color .2s}
+.top .link3d:hover{border-color:var(--or);background:var(--cream)}
+.top .link3d svg{width:18px;height:18px;flex:none;color:var(--or2)}
+.top .link3d .l-short{display:none}
+@media(max-width:380px){.top .link3d .l-full{display:none}.top .link3d .l-short{display:inline}}
 .tabs{display:flex;gap:6px;justify-self:end}
 .tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--br);text-decoration:none;font-weight:600;transition:background-color .2s,color .2s}
 .tabs a:hover{background:var(--cream)}
 .tabs a[aria-current=page]{background:var(--or);color:#fff}
 .tabs svg,.bottom svg{width:20px;height:20px;flex:none}
-@media(max-width:860px){.tabs{display:none}.top .wrap{grid-template-columns:auto 1fr}.mark{justify-self:start;grid-row:1}.top .left{grid-column:2;text-align:right}}
+@media(max-width:860px){.tabs{display:none}.top .wrap{grid-template-columns:auto 1fr}.mark{justify-self:start;grid-row:1}.top .left{grid-column:2;text-align:right}.top .link3d{justify-self:end}}
 
 /* Bottom tab bar (phones) */
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -208,7 +213,7 @@ h3.ph{font-size:16px;text-transform:uppercase;margin:8px 0 0}
 <body>
 <header class="top">
   <div class="wrap">
-    <span class="left" aria-hidden="true"></span>
+    <a class="left link3d" href="https://aimxnasyraf.github.io/a-w-case-studies/scene/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span class="l-full">See the mug in 3D</span><span class="l-short">3D mug</span></a>
     <a class="mark" href="#build" aria-label="Float Lab home">
       <svg viewBox="0 0 24 24" fill="none" stroke="#f26c31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M14 2l-1 6"/></svg>
       Float Lab
