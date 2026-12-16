@@ -22,7 +22,7 @@ Float Lab is stage 1 of a wider plan: the same AI engine later runs a Coney and 
 
 ## 3D scene (Vite + React Three Fiber)
 
-`scene/` is a separate Vite app using three.js and React Three Fiber. It renders a frosted root beer mug with glass refraction, condensation, foam and a soft shadow; drag to orbit. All textures are drawn in code (`scene/src/textures.js`), so it uses no photos or logos. It does not change the GitHub Pages site above.
+`scene/` is a separate Vite app using three.js and React Three Fiber. It renders a frosted root beer mug with glass refraction, condensation, foam and a soft shadow; drag to orbit. All textures are drawn in code (`scene/src/textures.js`), so it uses no photos or logos. On every push to `main`, `.github/workflows/pages.yml` builds it and publishes it with the rest of the site at https://aimxnasyraf.github.io/a-w-case-studies/scene/ (the Float Lab prototype stays where it is).
 
 ```bash
 npm install
