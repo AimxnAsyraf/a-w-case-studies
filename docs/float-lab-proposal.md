@@ -144,7 +144,7 @@ Keep it to a few options so the kitchen stays fast. Starbucks cut its menu by ne
 - **HQ dashboard:** float orders, add-on revenue, % of floats customised, live orders, trending combos, suggested Rakyat's Pick with its best side and an AI launch kit (name and menu description), a "Make it a meal" stage 2 preview (% of floats with a side, side revenue, best pairings, sauce mix), and taste insights by time of day.
 - **AI:** Claude, running through a Claude artifact page on the presenter's account. If AI is unavailable, built-in rules take over and the page labels which one answered.
 - **Data:** about 5,000 made-up orders over 30 days (Assumption, labelled on the page), plus live orders placed during the demo.
-- **Labelling:** the page states it is a student concept, not affiliated with A&W, with no official logo.
+- **Labelling:** the page uses its own Float Lab name with no A&W logo, and the HQ dashboard states that its sample orders and prices are assumptions. A public copy without AI runs at [aimxnasyraf.github.io/a-w-case-studies](https://aimxnasyraf.github.io/a-w-case-studies/).
 
 ![Float Lab customer view: orange Build Your Own Float banner, taste quiz card and the Your float order card with live price](../float-lab/screenshots/customer.png)
 
