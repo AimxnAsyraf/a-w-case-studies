@@ -1,0 +1,15 @@
+{
+  "name": "a-w-case-studies",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A&W Malaysia case study: Float Lab",
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}
