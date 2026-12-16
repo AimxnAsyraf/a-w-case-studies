@@ -4,6 +4,10 @@ Student concept for an A&W Malaysia business case study. Not affiliated with A&W
 
 **Float Lab** is a build-your-own Root Beer Float menu. AI recommends a combo from a short taste quiz, checks names customers give their creations, and drafts a launch kit for the monthly "Rakyat's Pick".
 
+## Proposal
+
+[`docs/float-lab-proposal.md`](docs/float-lab-proposal.md): the concept proposal outline, covering business assessment, growth opportunities, the AI solution, commercial assessment and execution plan, with sources.
+
 ## Prototype
 
 `float-lab/index.html` is a single-file web page. Open it in a browser to try it.
