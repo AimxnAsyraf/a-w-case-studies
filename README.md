@@ -20,6 +20,19 @@ Opened as a plain file, it uses rule-based fallbacks for the AI steps and keeps 
 
 Float Lab is stage 1 of a wider plan: the same AI engine later runs a Coney and Fries Lab, a Waffle Lab and a full Meal Matchmaker (see the proposal).
 
+## 3D scene (Vite + React Three Fiber)
+
+`scene/` is a separate Vite app using three.js and React Three Fiber. It starts with a turning root beer float. It does not change the GitHub Pages site above.
+
+```bash
+npm install
+npm run dev      # dev server with hot reload
+npm run build    # production build to dist/
+npm run preview  # serve the built dist/
+```
+
+Edit `scene/src/App.jsx` to change the scene. Config is in `vite.config.js`.
+
 Menu, prices and the 5,000 sample orders on the dashboard are assumptions made for the demo.
 
 ## Screenshots
