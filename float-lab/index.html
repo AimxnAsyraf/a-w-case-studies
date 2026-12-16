@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Float Lab prototype</title>
+<meta name="claude:search" content="A student concept prototype of a build-your-own Root Beer Float menu. Customers take a short taste quiz, get an AI-suggested combo, build their float from four parts with a live price, name it, order with a code and share it to a community gallery. An HQ dashboard shows trending combos, add-on revenue, taste insights and an AI launch kit. Fast-food style: white bar, bold uppercase headline on an orange panel, pill buttons, ribbon tags and a bottom tab bar on phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rubik:wght@800;900&family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--or:#f26c31;--or2:#d9551c;--br:#4f2c1e;--cream:#ffefd9;--teal:#5fb3ae;--ink:#15181a;--mute:#5c5550;--line:#ece4da;--bg:#f6f4f1;--ok:#2f7d46;--sh:0 6px 20px rgba(79,44,30,.12);--sh2:0 2px 8px rgba(79,44,30,.1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(min-width:861px){body{padding-bottom:0}}
+h1,h2,h3{font-family:Rubik,Outfit,sans-serif;font-weight:900;line-height:1.05;margin:0;color:var(--br)}
+button,input{font:inherit}
+button,a,label.ck,.opt{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+/* Top bar */
+.top{background:#fff;box-shadow:0 1px 0 var(--line);position:sticky;top:0;z-index:20}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:60px;gap:12px}
+.mark{font-family:Rubik,sans-serif;font-weight:900;font-size:26px;color:var(--br);text-decoration:none;letter-spacing:-.5px;justify-self:center;display:flex;align-items:center;gap:8px}
+.mark svg{width:26px;height:26px}
+.top .left{font-size:13px;color:var(--mute);line-height:1.3}
+.tabs{display:flex;gap:6px;justify-self:end}
+.tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--br);text-decoration:none;font-weight:600;transition:background-color .2s,color .2s}
+.tabs a:hover{background:var(--cream)}
+.tabs a[aria-current=page]{background:var(--or);color:#fff}
+.tabs svg,.bottom svg{width:20px;height:20px;flex:none}
+@media(max-width:860px){.tabs{display:none}.top .wrap{grid-template-columns:auto 1fr}.mark{justify-self:start;grid-row:1}.top .left{grid-column:2;text-align:right}}
+
+/* Bottom tab bar (phones) */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;font-size:13px;font-weight:600;color:var(--br);text-decoration:none;border-top:4px solid transparent}
+.bottom a[aria-current=page]{border-top-color:var(--or);background:#e3f3f2}
+@media(min-width:861px){.bottom{display:none}}
+.mbar{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:29;background:var(--br);color:#fff;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}
+.mbar span{flex:1;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbar b{display:block;font-family:Rubik,sans-serif;font-size:20px}
+.mbar button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--or);color:#fff;font-weight:700;transition:background-color .2s}
+.mbar button:hover{background:var(--or2)}
+body.onbuild{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+@media(min-width:861px){.mbar{display:none}body.onbuild{padding-bottom:0}}
+
+/* Hero */
+.hero{background:var(--or);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:16px;padding-block:28px 0}
+.hero h1{color:#fff;font-size:clamp(36px,6vw,64px);text-transform:uppercase;letter-spacing:-.5px}
+.hero p{font-size:18px;max-width:34ch;margin:14px 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:28px}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;font-weight:700;font-size:18px;text-decoration:none;transition:background-color .2s,color .2s,box-shadow .2s}
+.pill.solid{background:#fff;color:var(--or2);box-shadow:var(--sh2)}
+.pill.solid:hover{background:var(--cream)}
+.pill.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.pill.line:hover{background:rgba(255,255,255,.15)}
+.pill.or{background:var(--or);color:#fff;width:100%}
+.pill.or:hover{background:var(--or2)}
+.pill.br{background:var(--br);color:#fff}
+.pill.br:hover{background:#3b2016}
+.pill:disabled{opacity:.6;cursor:wait}
+.show{position:relative;align-self:end;display:flex;justify-content:center;min-height:300px}
+.show::before{content:"";position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:min(340px,90%);aspect-ratio:1;border-radius:50%;background:#f58a59}
+.show svg{position:relative;width:min(240px,70%);height:auto;margin-bottom:-6px}
+.show .rib{position:absolute;top:8px;right:6%}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:0}.show svg{width:150px}.hero p{font-size:16px}}
+
+/* Ribbon tag */
+.rib{display:inline-block;font-family:"Roboto Slab",serif;font-weight:800;font-size:14px;color:#fff;background:var(--or);padding:4px 12px;transform:rotate(-4deg);box-shadow:var(--sh2);white-space:nowrap}
+.rib.br{background:var(--br)}
+.rib.teal{background:var(--teal);color:var(--br)}
+.rib:empty{display:none}
+
+.note{background:var(--cream);color:var(--br);font-size:13px;text-align:center;padding:8px 16px;margin:0}
+
+/* Build layout */
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start;padding-block:28px 40px}
+@media(max-width:860px){.build{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:22px;margin-bottom:20px;position:relative}
+.card > .rib{position:absolute;top:-12px;left:18px}
+.card h2{font-size:26px;text-transform:uppercase}
+.card .sub{color:var(--mute);margin:6px 0 16px}
+.q{margin-bottom:14px}
+.q b{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--br);font-weight:600;transition:border-color .2s,background-color .2s,color .2s}
+.chip:hover{border-color:var(--or)}
+.chip[aria-pressed=true]{background:var(--br);border-color:var(--br);color:#fff}
+.aiwhy{display:flex;gap:12px;align-items:flex-start;background:var(--cream);border-radius:14px;padding:14px;margin-top:14px}
+.aiwhy[hidden]{display:none}
+.aiwhy svg{width:28px;height:28px;flex:none;color:var(--or)}
+.aiwhy p{margin:0;font-weight:500}
+.aiwhy small{display:block;color:var(--mute);margin-top:2px}
+
+/* Options as product tiles */
+.part{margin-bottom:18px}
+.part h3{font-size:17px;text-transform:uppercase;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;text-align:left;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.opt:hover{border-color:#f4a77f}
+.opt[aria-pressed=true]{border-color:var(--or);box-shadow:0 0 0 3px rgba(242,108,49,.18)}
+.opt .sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(0,0,0,.12);margin-bottom:4px}
+.opt strong{font-weight:600;line-height:1.2}
+.opt span{font-size:14px;color:var(--mute)}
+.opt[aria-pressed=true]::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt[disabled]{cursor:default}
+
+/* Summary (sticky) */
+.sum{position:sticky;top:80px}
+@media(max-width:860px){.sum{position:static}}
+.sum .glass{display:flex;justify-content:center;background:var(--cream);border-radius:16px;padding:10px 0 0;margin-bottom:12px}
+.sum .glass svg{width:110px;height:auto}
+.sum h2{font-size:22px;text-transform:none}
+.lines{list-style:none;margin:10px 0;padding:0;font-size:15px}
+.lines li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 16px}
+.total b{font-family:Rubik,sans-serif;font-weight:900;font-size:32px;color:var(--br)}
+label.f{display:block;font-weight:600;font-size:14px;color:var(--mute);margin-bottom:12px}
+label.f input{display:block;width:100%;margin-top:6px;min-height:48px;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+label.f input:focus{border-color:var(--or);outline:none}
+label.f small{display:block;font-weight:400;margin-top:4px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;margin-bottom:14px}
+label.ck input{width:22px;height:22px;accent-color:var(--or)}
+.msg{color:#b3261e;font-weight:600;margin:10px 0 0}
+.msg:empty{display:none}
+.code{font-family:Rubik,sans-serif;font-weight:900;font-size:46px;letter-spacing:2px;color:var(--br);margin:2px 0}
+.share{background:var(--or);color:#fff;border-radius:18px;padding:16px;text-align:center;margin:14px 0;position:relative}
+.share svg{width:90px;height:auto}
+.share h3{color:#fff;font-size:22px;margin:4px 0}
+.share p{margin:2px 0;font-size:14px}
+.row2{display:flex;flex-wrap:wrap;gap:8px}
+.ghost{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--br);background:#fff;color:var(--br);font-weight:700;transition:background-color .2s}
+.ghost:hover{background:var(--cream)}
+.status{color:var(--mute);font-size:14px;margin:8px 0 0}
+
+/* Gallery */
+.band{padding-block:clamp(28px,4vw,56px)}
+.band.cream{background:var(--cream);min-height:calc(100vh - 96px)}
+.band h1{font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.band .kick{font-family:"Roboto Slab",serif;font-weight:800;color:var(--or2);margin:0 0 4px}
+.band .lead{color:var(--mute);margin:8px 0 24px;max-width:60ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.gi{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
+.gi .rib{position:absolute;top:-12px;left:12px}
+.gi .pic{display:flex;justify-content:center;background:var(--cream);border-radius:12px;padding-top:8px;margin-bottom:8px}
+.gi svg{width:70px;height:auto}
+.gi h3{font-size:19px;text-transform:none}
+.gi p{margin:0;font-size:14px;color:var(--mute)}
+.gi .ghost{margin-top:10px;align-self:flex-start}
+.empty{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:28px;text-align:center;color:var(--mute)}
+.empty .pill{margin-top:14px;width:auto}
+
+/* HQ */
+.hqhead{background:var(--br);color:#fff}
+.hqhead .wrap{padding-block:28px}
+.hqhead h1{color:#fff;font-size:clamp(32px,5vw,48px);text-transform:uppercase}
+.hqhead p{color:#f3dcc6;margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-1px;padding-top:24px}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:16px 18px}
+.kpi span{display:block;color:var(--mute);font-size:14px;font-weight:600}
+.kpi strong{display:block;font-family:Rubik,sans-serif;font-weight:900;font-size:clamp(28px,3.6vw,38px);color:var(--br);line-height:1.15}
+.kpi.hot strong{color:var(--or2)}
+.hq{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start;padding-block:24px 40px}
+@media(max-width:860px){.hq{grid-template-columns:minmax(0,1fr)}}
+.tr{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bar{height:12px;border-radius:6px;background:#f6e6d6;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);border-radius:6px}
+.tr small{color:var(--mute);font-size:13px}
+.live{display:inline-block;font-size:12px;font-weight:700;background:var(--ok);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.pick{background:var(--teal);color:var(--br)}
+.pick .big{font-family:Rubik,sans-serif;font-weight:900;font-size:clamp(24px,3vw,30px);margin:8px 0 6px;line-height:1.1}
+.pick p{margin:0 0 14px}
+.kit{background:#fff;border-radius:14px;padding:14px;margin-top:14px}
+.kit:empty{display:none}
+.kit h3{font-size:22px;margin:0 0 4px;text-transform:none}
+.kit p{margin:0}
+.ins{display:grid;grid-template-columns:7em repeat(3,minmax(0,1fr));gap:10px 12px;align-items:center;font-size:14px}
+.ins .h{font-weight:700;color:var(--mute)}
+.ins .v{display:flex;align-items:center;gap:6px}
+.ins .v .bar{flex:1}
+.ins .v span{width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.ins{grid-template-columns:5.5em repeat(3,minmax(0,1fr));font-size:13px}.ins .v{flex-direction:column;align-items:stretch;gap:2px}.ins .v span{width:auto;text-align:left}}
+.foot{font-size:13px;color:var(--mute);padding-bottom:32px;margin:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="left">Student concept</span>
+    <a class="mark" href="#build" aria-label="Float Lab home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f26c31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M14 2l-1 6"/></svg>
+      Float Lab
+    </a>
+    <nav class="tabs" aria-label="Views">
+      <a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg>Build</a>
+      <a href="#gallery" data-v="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Gallery</a>
+      <a href="#hq" data-v="hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>HQ dashboard</a>
+    </nav>
+  </div>
+</header>
+<p class="note">Student concept for an A&amp;W Malaysia case study. Not affiliated with A&amp;W. Menu, prices and dashboard data are assumptions for the demo.</p>
+
+<main>
+<!-- BUILD -->
+<section id="build">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Build your own float</h1>
+        <p>Root beer, your way. Take a 3-tap taste quiz and let the Float Matchmaker suggest your combo.</p>
+        <div class="cta">
+          <button class="pill solid" id="toquiz">Take the taste quiz</button>
+          <button class="pill line" id="tobuild">Build from scratch</button>
+        </div>
+      </div>
+      <div class="show" aria-live="polite">
+        <span class="rib br" id="herorib"></span>
+        <div id="glass"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap build">
+    <div>
+      <div class="card" id="quiz">
+        <span class="rib">AI Matchmaker</span>
+        <h2>Your taste</h2>
+        <p class="sub">Three quick taps. The Matchmaker also uses the time of day, the weather and your past orders.</p>
+        <div class="q"><b>Texture</b><div class="seg" role="group" aria-label="Texture">
+          <button class="chip" data-q="taste" data-v="light">Light and fizzy</button>
+          <button class="chip" data-q="taste" data-v="rich">Rich and creamy</button></div></div>
+        <div class="q"><b>Flavour</b><div class="seg" role="group" aria-label="Flavour">
+          <button class="chip" data-q="flav" data-v="choc">Chocolatey</button>
+          <button class="chip" data-q="flav" data-v="local">Local flavours</button></div></div>
+        <div class="q"><b>Mood</b><div class="seg" role="group" aria-label="Mood">
+          <button class="chip" data-q="adv" data-v="safe">Keep it classic</button>
+          <button class="chip" data-q="adv" data-v="bold">Surprise me</button></div></div>
+        <div class="q"><b>Weather now <span id="dpnow"></span></b><div class="seg" role="group" aria-label="Weather now">
+          <button class="chip" data-w="Hot">Hot</button>
+          <button class="chip" data-w="Rainy">Rainy</button></div></div>
+        <button class="pill or" id="match">Match me a float</button>
+        <div class="aiwhy" id="aiwhy" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          <div><p id="why"></p><small id="src"></small></div>
+        </div>
+      </div>
+
+      <div class="card" id="builder-card">
+        <h2>Build it</h2>
+        <p class="sub">Four parts. Tweak the suggestion or start from scratch.</p>
+        <div id="builder"></div>
+      </div>
+    </div>
+
+    <aside class="card sum" aria-label="Your float">
+      <div id="oform">
+        <div class="glass" id="sglass"></div>
+        <h2 id="cname">Classic RB Float</h2>
+        <ul class="lines" id="lines"></ul>
+        <div class="total"><span>Total</span><b id="cprice">RM8.90</b></div>
+        <label class="f" for="nm">Name your combo
+          <input type="text" id="nm" maxlength="24" placeholder="e.g. Hujan Petang Float" autocomplete="off">
+        </label>
+        <label class="f" for="ph">Phone number (optional)
+          <input type="tel" id="ph" inputmode="numeric" placeholder="e.g. 012 345 6789" autocomplete="off">
+          <small>Saves your combos and credits you if yours becomes Rakyat's Pick.</small>
+        </label>
+        <label class="ck"><input type="checkbox" id="sh" checked> Share to the community gallery</label>
+        <button class="pill or" id="order">Place order</button>
+        <p class="msg" id="omsg" role="alert"></p>
+      </div>
+      <div id="result" hidden>
+        <span class="rib teal">Order placed</span>
+        <h2 style="margin-top:12px">Show this code at the counter</h2>
+        <p class="code" id="rcode"></p>
+        <p class="status" id="rinfo"></p>
+        <div class="share" id="rcard"></div>
+        <div class="row2">
+          <button class="ghost" id="copy">Copy share text</button>
+          <button class="ghost" id="again">Build another</button>
+        </div>
+        <p class="status" id="cmsg" role="status"></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" hidden>
+  <div class="band cream">
+    <div class="wrap">
+      <p class="kick">Made by customers</p>
+      <h1>Community floats</h1>
+      <p class="lead">Combos shared by customers. Likes count toward the monthly Rakyat's Pick.</p>
+      <div class="gal" id="gal"></div>
+    </div>
+  </div>
+</section>
+
+<!-- HQ -->
+<section id="hq" hidden>
+  <div class="hqhead"><div class="wrap">
+    <h1>HQ dashboard</h1>
+    <p>Float Lab, last 30 days: sample data plus live orders from this page.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><span>Float orders</span><strong id="k1"></strong></div>
+      <div class="kpi hot"><span>Add-on revenue</span><strong id="k2"></strong></div>
+      <div class="kpi"><span>Floats customised</span><strong id="k3"></strong></div>
+      <div class="kpi"><span>Live orders</span><strong id="k4"></strong></div>
+    </div>
+    <div class="hq">
+      <div class="card">
+        <h2>Trending combos</h2>
+        <p class="sub">Score = 50% orders + 30% shares and likes + 20% profit margin.</p>
+        <div id="trend"></div>
+      </div>
+      <div>
+        <div class="card pick">
+          <span class="rib">Rakyat's Pick</span>
+          <p class="big" id="pname"></p>
+          <p id="pstats"></p>
+          <button class="pill br" id="kit">Write launch kit</button>
+          <p class="status" id="ksrc" style="color:var(--br)"></p>
+          <div class="kit" id="kitout"></div>
+        </div>
+        <div class="card">
+          <h2>Taste insights</h2>
+          <p class="sub">Share of quiz answers by time of day.</p>
+          <div class="ins" id="ins"></div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">Sample data: 5,000 made-up orders over 30 days, generated for this demo. Base price RM8.90, add-on prices and ingredient costs are assumptions. Live orders placed on the Build view are added on top. <span id="dbnote"></span></p>
+  </div>
+</section>
+</main>
+
+<div class="mbar" id="mbar" hidden><span><span id="mname">Classic RB Float</span><b id="mprice">RM8.90</b></span><button id="toorder">Review order</button></div>
+<nav class="bottom" aria-label="Views">
+  <a href="#build" data-v="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9z"/><path d="M8 8a4 4 0 0 1 8 0"/></svg>Build</a>
+  <a href="#gallery" data-v="gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Gallery</a>
+  <a href="#hq" data-v="hq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>HQ</a>
+</nav>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BASE = 8.90;
+const M = {
+  float: [{id:'van', n:'Vanilla', p:0, k:0, col:'#f7ecd6'}, {id:'choc', n:'Chocolate', p:1, k:.45, col:'#6b3a22'}],
+  boost: [{id:'none', n:'No boost', p:0, k:0, col:'#ffffff'}, {id:'milo', n:'Milo', p:1.5, k:.55, col:'#4a2e18'}, {id:'gula', n:'Gula melaka', p:1.5, k:.4, col:'#c0701f'}, {id:'pandan', n:'Pandan', p:1.5, k:.45, col:'#4f9a2e'}],
+  crown: [{id:'none', n:'No crown', p:0, k:0, col:'#ffffff'}, {id:'cream', n:'Whipped cream', p:1, k:.3, col:'#fffaf2'}, {id:'biscuit', n:'Crushed biscuit', p:1.5, k:.6, col:'#2a1a12'}]
+};
+const PARTS = [['float','Float'], ['boost','Boost'], ['crown','Crown']];
+const find = (part, id) => M[part].find(o => o.id === id) || M[part][0];
+const key = c => c.f + '|' + c.b + '|' + c.c;
+const price = c => BASE + find('float', c.f).p + find('boost', c.b).p + find('crown', c.c).p;
+const addon = c => price(c) - BASE;
+const margin = c => { const p = price(c); return (p - (BASE * .4 + find('float', c.f).k + find('boost', c.b).k + find('crown', c.c).k)) / p; };
+const label = c => { const p = []; if (c.f === 'choc') p.push('Chocolate float'); if (c.b !== 'none') p.push(find('boost', c.b).n); if (c.c !== 'none') p.push(find('crown', c.c).n); return p.length ? p.join(' + ') : 'Classic RB Float'; };
+const RM = n => 'RM' + n.toLocaleString('en-MY', {minimumFractionDigits:2, maximumFractionDigits:2});
+const DPS = ['Morning', 'Lunch', 'Afternoon', 'Evening', 'Late night'];
+const dpOf = h => h < 11 ? 'Morning' : h < 15 ? 'Lunch' : h < 18 ? 'Afternoon' : h < 22 ? 'Evening' : 'Late night';
+const hash = s => { let h = 5381; for (const ch of s) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return 'p' + h.toString(36); };
+const validCombo = j => j && M.float.some(o => o.id === j.float) && M.boost.some(o => o.id === j.boost) && M.crown.some(o => o.id === j.crown);
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/* Sample data: 5,000 made-up orders, generated the same way every load */
+const S = (() => {
+  let a = 42;
+  const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = w => { const x = r(); let s = 0; for (const [v, p] of w) { s += p; if (x < s) return v; } return w[w.length - 1][0]; };
+  const bias = {Morning:[.35,.5,.25], Lunch:[.45,.55,.3], Afternoon:[.4,.45,.35], Evening:[.6,.6,.45], 'Late night':[.7,.65,.55]};
+  const combos = {}, quiz = {};
+  DPS.forEach(d => quiz[d] = {n:0, rich:0, choc:0, bold:0});
+  for (let i = 0; i < 5000; i++) {
+    const dp = pick([['Morning',.12],['Lunch',.3],['Afternoon',.25],['Evening',.25],['Late night',.08]]);
+    const [br, bc, bb] = bias[dp];
+    const rich = r() < br, choc = r() < bc, bold = r() < bb;
+    const q = quiz[dp]; q.n++; q.rich += rich; q.choc += choc; q.bold += bold;
+    const c = {f:'van', b:'none', c:'none'};
+    if (r() < .55) {
+      c.f = r() < (choc ? .7 : .15) ? 'choc' : 'van';
+      c.b = choc ? pick([['milo',.7],['none',.15],['gula',.1],['pandan',.05]]) : bold ? pick([['pandan',.6],['gula',.25],['milo',.1],['none',.05]]) : pick([['gula',.55],['none',.25],['pandan',.1],['milo',.1]]);
+      c.c = rich ? pick([['biscuit',.55],['cream',.35],['none',.1]]) : pick([['cream',.5],['none',.4],['biscuit',.1]]);
+    }
+    const k = key(c);
+    const o = combos[k] || (combos[k] = {f:c.f, b:c.b, c:c.c, orders:0, shares:0});
+    o.orders++;
+    if (r() < (addon(c) > 0 ? .09 : .01)) o.shares++;
+  }
+  return {combos, quiz};
+})();
+
+/* State */
+const st = {q:{taste:'rich', flav:'choc', adv:'safe'}, w:'Hot', c:{f:'choc', b:'milo', c:'cream'}, last:null, pick:null};
+let live = [];
+let sample = null, db = null;
+const LK = 'floatlab-orders';
+let gid = 0;
+
+/* Glass picture */
+function glass(c) {
+  const fl = find('float', c.f), bo = find('boost', c.b);
+  const id = 'g' + (gid++);
+  const bub = [[80,250,4],[132,290,3],[104,210,3],[146,236,4],[90,316,3],[124,262,2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".35"/>`).join('');
+  let boost = '', band = '';
+  if (c.b === 'milo') boost = [[86,96],[100,82],[118,90],[132,104],[96,112],[124,76],[110,104],[80,110],[140,92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${bo.col}"/>`).join('');
+  if (c.b === 'gula') boost = `<path d="M72 104 C84 92 92 118 104 100 S126 92 132 106 S146 98 150 108 L150 130 C146 120 140 126 138 140 C134 124 128 118 120 126 C114 118 104 132 100 120 C94 134 86 122 80 132 C78 122 74 118 72 126 Z" fill="${bo.col}" opacity=".9"/>`;
+  if (c.b === 'pandan') { band = `<path d="M40 170 Q110 150 180 170 L180 190 Q110 172 40 190 Z" fill="${bo.col}" opacity=".85"/>`; boost = `<g fill="${bo.col}" stroke="#2f6a1a" stroke-width="1.5"><path d="M108 64 C96 40 104 20 120 8 C118 30 118 46 112 64 Z"/><path d="M112 64 C122 44 138 38 152 36 C140 48 130 58 116 66 Z"/></g>`; }
+  let crown = '';
+  if (c.c === 'cream') crown = `<g fill="#fffaf2" stroke="#e2cdb2" stroke-width="2"><ellipse cx="110" cy="62" rx="40" ry="14"/><ellipse cx="110" cy="48" rx="30" ry="12"/><ellipse cx="110" cy="36" rx="19" ry="10"/><path d="M104 28 Q112 10 116 26 Z"/></g>`;
+  if (c.c === 'biscuit') crown = [[84,66,7],[100,58,6],[118,60,8],[134,68,6],[92,74,5],[126,76,5],[110,70,6],[146,80,4],[76,80,4]].map(([x, y, s]) => `<rect x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" rx="1.5" transform="rotate(${(x * 7) % 40} ${x} ${y})" fill="#2a1a12"/>`).join('');
+  return `<svg viewBox="0 0 220 360" role="img" aria-label="${esc(label(c))}">
+  <defs><linearGradient id="${id}l" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a3a16"/><stop offset="1" stop-color="#2a1006"/></linearGradient>
+  <clipPath id="${id}c"><path d="M52 120 L168 120 L156 332 Q110 346 64 332 Z"/></clipPath></defs>
+  <g transform="rotate(14 134 90)" stroke="#4f2c1e" stroke-width="1.5"><rect x="128" y="8" width="12" height="170" rx="6" fill="#fff"/><rect x="128" y="30" width="12" height="16" fill="#f26c31"/><rect x="128" y="70" width="12" height="16" fill="#f26c31"/><rect x="128" y="110" width="12" height="16" fill="#f26c31"/></g>
+  <g clip-path="url(#${id}c)"><rect x="40" y="140" width="140" height="210" fill="url(#${id}l)"/><rect x="40" y="128" width="140" height="22" fill="#e9c08e"/>${bub}${band}</g>
+  <path d="M52 120 L168 120 L156 332 Q110 346 64 332 Z" fill="rgba(255,255,255,.12)" stroke="#4f2c1e" stroke-width="4"/>
+  <path d="M62 132 L70 320" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+  <circle cx="110" cy="104" r="46" fill="${fl.col}" stroke="#4f2c1e" stroke-width="2.5"/><path d="M66 112 Q74 128 92 124 Q100 136 112 126 Q124 138 134 124 Q150 130 154 112 Z" fill="${fl.col}"/>
+  <ellipse cx="94" cy="88" rx="14" ry="9" fill="#fff" opacity=".35"/>
+  ${boost}${crown}
+  </svg>`;
+}
+
+/* Build view */
+function drawBuilder() {
+  $('#builder').innerHTML = `<div class="part"><h3>Base</h3><div class="opts"><button class="opt" aria-pressed="true" disabled><span class="sw" style="background:#5a2a12"></span><strong>Root Beer</strong><span>Included</span></button></div></div>` +
+    PARTS.map(([part, nm]) => `<div class="part" role="group" aria-label="${nm}"><h3>${nm}</h3><div class="opts">${M[part].map(o => `<button class="opt" data-part="${part}" data-id="${o.id}" aria-pressed="${st.c[part[0]] === o.id}"><span class="sw" style="background:${o.col}"></span><strong>${esc(o.n)}</strong><span>${o.p ? '+' + RM(o.p) : 'Included'}</span></button>`).join('')}</div></div>`).join('');
+}
+function drawStage() {
+  $('#glass').innerHTML = glass(st.c);
+  $('#sglass').innerHTML = glass(st.c);
+  $('#cname').textContent = label(st.c);
+  $('#cprice').textContent = RM(price(st.c));
+  $('#mname').textContent = label(st.c); $('#mprice').textContent = RM(price(st.c));
+  const li = [['Root beer float', BASE]];
+  PARTS.forEach(([part]) => { const o = find(part, st.c[part[0]]); if (o.p) li.push([`${o.n}`, o.p]); });
+  $('#lines').innerHTML = li.map(([n, p]) => `<li><span>${esc(n)}</span><span>${RM(p)}</span></li>`).join('');
+}
+function drawQuiz() {
+  document.querySelectorAll('[data-q]').forEach(b => b.setAttribute('aria-pressed', st.q[b.dataset.q] === b.dataset.v));
+  document.querySelectorAll('[data-w]').forEach(b => b.setAttribute('aria-pressed', st.w === b.dataset.w));
+  $('#dpnow').textContent = '· ' + dpOf(new Date().getHours()).toLowerCase();
+}
+function myHistory() {
+  const ph = $('#ph').value.replace(/\D/g, '');
+  if (ph.length < 6) return [];
+  const h = hash(ph);
+  return live.filter(o => o.ph === h);
+}
+function rules(q, w, dp, hist) {
+  if (hist.length && q.adv === 'safe') {
+    const n = {}; hist.forEach(o => { const k = key(o); n[k] = (n[k] || 0) + 1; });
+    const [k, cnt] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
+    const [f, b, c] = k.split('|');
+    return {float:f, boost:b, crown:c, reason:`Your usual: ${label({f, b, c})}. You've ordered it ${cnt} time${cnt > 1 ? 's' : ''}.`};
+  }
+  const f = q.flav === 'choc' ? 'choc' : 'van';
+  const b = q.flav === 'choc' ? 'milo' : q.adv === 'bold' ? 'pandan' : 'gula';
+  const late = dp === 'Evening' || dp === 'Late night';
+  const c = q.taste === 'rich' ? (w === 'Rainy' || late ? 'biscuit' : 'cream') : (q.adv === 'safe' ? 'none' : 'cream');
+  return {float:f, boost:b, crown:c, reason:`Made for a ${w.toLowerCase()} ${dp.toLowerCase()}: ${q.flav === 'choc' ? 'chocolatey' : 'local flavour'}, ${q.taste === 'rich' ? 'rich and creamy' : 'light and fizzy'}${q.adv === 'bold' ? ', with a twist' : ''}.`};
+}
+async function match() {
+  const btn = $('#match'); btn.disabled = true; btn.textContent = 'Matching...';
+  $('#aiwhy').hidden = false; $('#why').textContent = 'Thinking...'; $('#src').textContent = '';
+  const dp = dpOf(new Date().getHours()), hist = myHistory();
+  let res = null, src = 'Suggested by offline rules';
+  if (sample) {
+    const past = hist.length ? hist.slice(-5).map(o => `${o.f}/${o.b}/${o.c}`).join(', ') : 'none';
+    const prompt = `You are the Float Matchmaker for a build-your-own Root Beer Float in Malaysia (a student concept).
+Pick ONE combo from this menu for the customer.
+Menu ids: float = van (Vanilla), choc (Chocolate, +RM1). boost = none, milo (Milo, +RM1.50), gula (Gula melaka, +RM1.50), pandan (Pandan, +RM1.50). crown = none, cream (Whipped cream, +RM1), biscuit (Crushed biscuit, +RM1.50).
+Customer quiz: texture = ${st.q.taste === 'rich' ? 'rich and creamy' : 'light and fizzy'}; flavour = ${st.q.flav === 'choc' ? 'chocolatey' : 'local flavours'}; mood = ${st.q.adv === 'safe' ? 'keep it classic' : 'surprise me'}.
+Time of day: ${dp}. Weather: ${st.w}. Past orders (float/boost/crown): ${past}.
+If the mood is "keep it classic" and there are past orders, lean toward their favourite.
+Reply with only JSON like {"float":"choc","boost":"milo","crown":"cream","reason":"one friendly sentence, under 25 words, plain English, no emoji"}`;
+    try {
+      const j = await sample.json(prompt, {modelTier:'quick'});
+      if (validCombo(j)) { res = j; src = 'Suggested by Claude AI'; }
+    } catch (e) { /* fall back to rules */ }
+  }
+  if (!res) res = rules(st.q, st.w, dp, hist);
+  st.c = {f:res.float, b:res.boost, c:res.crown};
+  drawBuilder(); drawStage();
+  $('#why').textContent = String(res.reason || '').slice(0, 200);
+  $('#src').textContent = src;
+  $('#herorib').textContent = 'Your match';
+  btn.disabled = false; btn.textContent = 'Match me again';
+}
+
+const BLOCK = /(fuck|shit|bitch|cunt|dick|sex|porn|nazi|bodoh|babi|sial|celaka|puki|pantat|lancau|bangang|keling|kafir)/i;
+async function checkName(name) {
+  if (sample) {
+    try {
+      const j = await sample.json(`A customer named their drink "${name.replace(/"/g, "'")}" for the public gallery of a family restaurant in Malaysia.
+Reject it if it is rude, sexual, hateful, a slur in any language (including Malay), or names a real person. Otherwise accept.
+Reply with only JSON like {"ok":true,"suggestion":""}. If not ok, suggestion is a clean, fun drink name under 24 characters.`, {modelTier:'quick'});
+      if (j && typeof j.ok === 'boolean') return {ok:j.ok, sug:String(j.suggestion || '').slice(0, 24)};
+    } catch (e) { /* fall back */ }
+  }
+  const b = find('boost', st.c.b);
+  return BLOCK.test(name) ? {ok:false, sug:`Rakyat's ${b.id === 'none' ? 'Classic' : b.n} Float`.slice(0, 24)} : {ok:true, sug:''};
+}
+
+async function placeOrder() {
+  const btn = $('#order'), msg = $('#omsg');
+  msg.textContent = '';
+  const name = $('#nm').value.trim().slice(0, 24);
+  const shared = $('#sh').checked;
+  const phone = $('#ph').value.replace(/\D/g, '');
+  if (shared && !name) { msg.textContent = 'Give your combo a name to share it, or untick sharing.'; $('#nm').focus(); return; }
+  if (phone && phone.length < 9) { msg.textContent = 'That phone number looks too short. Leave it empty to order as a guest.'; $('#ph').focus(); return; }
+  btn.disabled = true; btn.textContent = shared ? 'Checking name...' : 'Placing order...';
+  if (shared) {
+    const chk = await checkName(name);
+    if (!chk.ok) {
+      msg.textContent = `That name can't go in the gallery. We suggest "${chk.sug}". Edit it or order again.`;
+      $('#nm').value = chk.sug; btn.disabled = false; btn.textContent = 'Place order'; return;
+    }
+  }
+  const now = new Date();
+  const code = 'FL-' + String(100 + Math.floor(Math.random() * 900)) + 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)];
+  const o = {id: 'o' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 6), code, f:st.c.f, b:st.c.b, c:st.c.c,
+    name: name || label(st.c), shared, likes:0, ph: phone ? hash(phone) : '', credit: phone ? '•••• ' + phone.slice(-4) : '',
+    price: +price(st.c).toFixed(2), addon: +addon(st.c).toFixed(2), quiz: {...st.q}, dp: dpOf(now.getHours()), t: now.getTime()};
+  await save(o);
+  btn.disabled = false; btn.textContent = 'Place order';
+  st.last = o;
+  $('#rcode').textContent = code;
+  $('#rinfo').textContent = `${label(o)} · ${RM(o.price)}. Pay at the counter.${o.credit ? ' Saved to ' + o.credit + '.' : ''}`;
+  $('#rcard').innerHTML = `${glass(o)}<h3>${esc(o.name)}</h3><p>${esc(label(o))}</p><p>Root beer float, made my way at Float Lab</p>${o.credit ? `<p>Created by ${esc(o.credit)}</p>` : ''}`;
+  $('#cmsg').textContent = '';
+  $('#oform').hidden = true; $('#result').hidden = false; syncBar();
+  $('#result').closest('.sum').scrollIntoView({behavior:smooth(), block:'start'});
+}
+
+/* Storage: db when available, this browser otherwise */
+function loadLocal() { try { live = JSON.parse(localStorage.getItem(LK) || '[]'); } catch (e) { live = []; } }
+function saveLocal() { try { localStorage.setItem(LK, JSON.stringify(live.filter(o => !o.fromDb))); } catch (e) {} }
+async function save(o) {
+  if (db) {
+    try { await db.collection('orders').doc(o.id).set(o); return; }
+    catch (e) { if (e && e.code === 'quota_exceeded') $('#omsg').textContent = 'The live order store is full; this order is kept in this browser only.'; }
+  }
+  live.push(o); saveLocal(); drawAllData();
+}
+async function like(id) {
+  const o = live.find(x => x.id === id); if (!o) return;
+  const n = (Number(o.likes) || 0) + 1;
+  if (db && o.fromDb) { try { await db.doc('orders/' + id).update({likes:n}); return; } catch (e) {} }
+  o.likes = n; saveLocal(); drawAllData();
+}
+
+function drawGallery() {
+  const g = live.filter(o => o.shared).sort((a, b) => (b.likes || 0) - (a.likes || 0) || b.t - a.t).slice(0, 24);
+  $('#gal').innerHTML = g.length ? g.map((o, i) => `<div class="gi">${i === 0 && (o.likes || 0) > 0 ? '<span class="rib">Most liked</span>' : ''}<div class="pic">${glass(o)}</div><h3>${esc(o.name)}</h3><p>${esc(label(o))} · ${RM(Number(o.price) || price(o))}</p>${o.credit ? `<p>by ${esc(o.credit)}</p>` : ''}<button class="ghost" data-like="${esc(o.id)}" aria-label="Like ${esc(o.name)}, ${Number(o.likes) || 0} likes">Like · ${Number(o.likes) || 0}</button></div>`).join('')
+    : '<div class="empty" style="grid-column:1/-1"><p>No shared combos yet. Build one and tick "Share to the community gallery" to be the first.</p><a class="pill or" href="#build">Build a float</a></div>';
+}
+
+/* HQ view */
+function drawHQ() {
+  const agg = {};
+  for (const [k, v] of Object.entries(S.combos)) agg[k] = {...v, live:0};
+  for (const o of live) {
+    const k = key(o);
+    const a = agg[k] || (agg[k] = {f:o.f, b:o.b, c:o.c, orders:0, shares:0, live:0});
+    a.orders++; a.live++;
+    if (o.shared) a.shares += 1 + (Number(o.likes) || 0);
+  }
+  const rows = Object.values(agg);
+  const tot = rows.reduce((s, r) => s + r.orders, 0);
+  const rev = rows.reduce((s, r) => s + r.orders * addon(r), 0);
+  const cus = rows.reduce((s, r) => s + (addon(r) > 0 ? r.orders : 0), 0);
+  $('#k1').textContent = tot.toLocaleString('en-MY');
+  $('#k2').textContent = 'RM' + Math.round(rev).toLocaleString('en-MY');
+  $('#k3').textContent = Math.round(cus / tot * 100) + '%';
+  $('#k4').textContent = live.length.toLocaleString('en-MY');
+  const mo = Math.max(...rows.map(r => r.orders)), ms = Math.max(1, ...rows.map(r => r.shares)), mm = Math.max(...rows.map(r => margin(r)));
+  rows.forEach(r => r.score = .5 * r.orders / mo + .3 * r.shares / ms + .2 * margin(r) / mm);
+  rows.sort((a, b) => b.score - a.score);
+  const top = rows.slice(0, 7), best = top[0].score;
+  $('#trend').innerHTML = top.map(r => `<div class="tr"><div class="t"><span>${esc(label(r))}${r.live ? `<span class="live">${r.live} live</span>` : ''}</span><span>${Math.round(r.score * 100)}</span></div><div class="bar"><i style="width:${(r.score / best * 100).toFixed(1)}%"></i></div><small>${r.orders.toLocaleString('en-MY')} orders · ${r.shares} shares and likes · ${Math.round(margin(r) * 100)}% margin · ${RM(price(r))}</small></div>`).join('');
+  const pick = rows.find(r => addon(r) > 0);
+  st.pick = pick;
+  $('#pname').textContent = label(pick);
+  $('#pstats').textContent = `${pick.orders.toLocaleString('en-MY')} orders, ${pick.shares} shares and likes, ${Math.round(margin(pick) * 100)}% margin, ${RM(price(pick))}. Excludes the classic float.`;
+  const qz = {};
+  DPS.forEach(d => qz[d] = {...S.quiz[d]});
+  live.forEach(o => { const q = qz[o.dp]; if (!q || !o.quiz) return; q.n++; q.rich += o.quiz.taste === 'rich'; q.choc += o.quiz.flav === 'choc'; q.bold += o.quiz.adv === 'bold'; });
+  const cell = (v, n) => { const p = Math.round(v / n * 100); return `<div class="v"><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`; };
+  $('#ins').innerHTML = '<span class="h">Time</span><span class="h">Rich</span><span class="h">Chocolatey</span><span class="h">Surprise me</span>' +
+    DPS.map(d => { const q = qz[d]; return `<span>${d}</span>${cell(q.rich, q.n)}${cell(q.choc, q.n)}${cell(q.bold, q.n)}`; }).join('');
+}
+async function launchKit() {
+  const p = st.pick; if (!p) return;
+  const btn = $('#kit'); btn.disabled = true; btn.textContent = 'Writing...';
+  const out = $('#kitout'); out.textContent = 'Thinking...'; $('#ksrc').textContent = '';
+  let res = null, src = 'Written by offline template';
+  if (sample) {
+    try {
+      const j = await sample.json(`Write a launch kit for this month's "Rakyat's Pick", a customer-created Root Beer Float in Malaysia (student concept).
+Combo: root beer, ${find('float', p.f).n.toLowerCase()} ice cream, boost: ${find('boost', p.b).n}, crown: ${find('crown', p.c).n}. Price ${RM(price(p))}. This month: ${p.orders} orders, ${p.shares} shares and likes.
+Reply with only JSON like {"name":"catchy menu name, under 28 characters","description":"menu description, one or two sentences, under 30 words, warm and local, no emoji"}`, {modelTier:'quick', cache:false});
+      if (j && j.name && j.description) { res = {name:String(j.name).slice(0, 40), description:String(j.description).slice(0, 260)}; src = 'Written by Claude AI'; }
+    } catch (e) { /* fall back */ }
+  }
+  if (!res) {
+    const b = find('boost', p.b).n, cr = find('crown', p.c);
+    res = {name:`Rakyat's ${p.b === 'none' ? 'Classic' : b} ${cr.id === 'none' ? 'Float' : 'Crown'}`, description:`Ice-cold root beer, ${find('float', p.f).n.toLowerCase()} ice cream${p.b !== 'none' ? ', ' + (p.b === 'gula' ? 'gula melaka' : b) : ''}${cr.id !== 'none' ? ' and ' + cr.n.toLowerCase() : ''}. Created by customers, voted in by ${p.orders.toLocaleString('en-MY')} orders this month.`};
+  }
+  out.innerHTML = `<h3>${esc(res.name)}</h3><p>${esc(res.description)}</p>`;
+  $('#ksrc').textContent = src;
+  btn.disabled = false; btn.textContent = 'Write again';
+}
+
+let sumSeen = false;
+function syncBar() { $('#mbar').hidden = location.hash === '#gallery' || location.hash === '#hq' || sumSeen || !$('#result').hidden; }
+new IntersectionObserver(es => { sumSeen = es[0].isIntersecting; syncBar(); }).observe(document.querySelector('.sum'));
+function drawAllData() { drawGallery(); drawHQ(); }
+
+/* Routing */
+function route() {
+  const v = ['#gallery', '#hq'].includes(location.hash) ? location.hash.slice(1) : 'build';
+  ['build', 'gallery', 'hq'].forEach(n => { $('#' + n).hidden = n !== v; });
+  document.body.classList.toggle('onbuild', v === 'build');
+  syncBar();
+  document.querySelectorAll('[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo({top:0});
+}
+
+/* Events */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.q) { st.q[t.dataset.q] = t.dataset.v; drawQuiz(); }
+  else if (t.dataset.w) { st.w = t.dataset.w; drawQuiz(); }
+  else if (t.dataset.part) { st.c[t.dataset.part[0]] = t.dataset.id; $('#herorib').textContent = ''; drawBuilder(); drawStage(); }
+  else if (t.dataset.like) like(t.dataset.like);
+  else if (t.id === 'toorder') document.querySelector('.sum').scrollIntoView({behavior:smooth(), block:'start'});
+  else if (t.id === 'toquiz') $('#quiz').scrollIntoView({behavior:smooth(), block:'start'});
+  else if (t.id === 'tobuild') $('#builder-card').scrollIntoView({behavior:smooth(), block:'start'});
+  else if (t.id === 'match') match();
+  else if (t.id === 'order') placeOrder();
+  else if (t.id === 'kit') launchKit();
+  else if (t.id === 'again') { $('#result').hidden = true; $('#oform').hidden = false; syncBar(); $('#nm').value = ''; $('#aiwhy').hidden = true; $('#herorib').textContent = ''; $('#match').textContent = 'Match me a float'; window.scrollTo({top:0, behavior:smooth()}); }
+  else if (t.id === 'copy' && st.last) {
+    const o = st.last, txt = `I made "${o.name}" at Float Lab: root beer + ${label(o)}. Order code ${o.code}.`;
+    navigator.clipboard.writeText(txt).then(() => { $('#cmsg').textContent = 'Copied. Paste it into WhatsApp or Instagram.'; }, () => { $('#cmsg').textContent = txt; });
+  }
+});
+addEventListener('hashchange', route);
+
+/* Start */
+loadLocal();
+drawQuiz(); drawBuilder(); drawStage(); drawAllData(); route();
+
+(async () => {
+  if (!window.claude || !window.claude.use) { $('#dbnote').textContent = 'Live orders are kept in this browser only.'; return; }
+  claude.use('sample').then(s => { sample = s; }, () => {});
+  let d = null;
+  try { d = await claude.use('db'); } catch (e) { d = null; }
+  if (!d) { $('#dbnote').textContent = 'Live orders are kept in this browser only.'; return; }
+  db = d;
+  const localOnly = live.slice();
+  const timer = setTimeout(() => { $('#dbnote').textContent = "Live orders can't be reached yet; showing what this browser has."; }, 10000);
+  db.collection('orders').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('#dbnote').textContent = 'Live orders are saved to this artifact.'; }
+    live = snap.docs.map(s => ({...s.data(), id:s.id, fromDb:true})).concat(localOnly);
+    drawAllData();
+  }, () => { clearTimeout(timer); db = null; $('#dbnote').textContent = 'Live orders are kept in this browser only.'; });
+})();
+}
+</script>
+</body>
+</html>

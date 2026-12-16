@@ -1,0 +1,23 @@
+# A&W Malaysia case study: Float Lab
+
+Student concept for an A&W Malaysia business case study. Not affiliated with A&W.
+
+**Float Lab** is a build-your-own Root Beer Float menu. AI recommends a combo from a short taste quiz, checks names customers give their creations, and drafts a launch kit for the monthly "Rakyat's Pick".
+
+## Prototype
+
+`float-lab/index.html` is a single-file web page. Open it in a browser to try it.
+
+- **Build:** taste quiz, Float Matchmaker, four-part builder with a live price, order code and share card
+- **Gallery:** combos customers have shared, with likes
+- **HQ dashboard:** trending combos, add-on revenue, Rakyat's Pick with launch kit, taste insights by time of day
+
+Opened as a plain file, it uses rule-based fallbacks for the AI steps and keeps orders in the browser. When it runs as a Claude artifact, it calls Claude for the AI steps and saves live orders. Live version: https://claude.ai/artifact/5L9uPD785nW5Zizc96WuWk
+
+Menu, prices and the 5,000 sample orders on the dashboard are assumptions made for the demo.
+
+## Screenshots
+
+![Customer view](float-lab/screenshots/customer.png)
+
+![HQ dashboard](float-lab/screenshots/hq.png)
