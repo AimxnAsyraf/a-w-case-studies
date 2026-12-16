@@ -76,6 +76,8 @@ body.onbuild{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 .rib:empty{display:none}
 
 .note{background:var(--cream);color:var(--br);font-size:13px;text-align:center;padding:8px 16px;margin:0}
+.note.offline{background:var(--teal);font-size:14px;font-weight:600}
+.note a{color:var(--br);text-decoration:underline;text-underline-offset:2px}
 
 /* Build layout */
 .build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px;align-items:start;padding-block:28px 40px}
@@ -219,6 +221,7 @@ h3.ph{font-size:16px;text-transform:uppercase;margin:8px 0 0}
   </div>
 </header>
 <p class="note">Student concept for an A&amp;W Malaysia case study. Not affiliated with A&amp;W. Menu, prices and dashboard data are assumptions for the demo.</p>
+<p class="note offline" id="offline" hidden>This copy uses built-in rules instead of AI. For the AI version, <a href="https://claude.ai/artifact/5L9uPD785nW5Zizc96WuWk" target="_blank" rel="noopener">open it on Claude</a> (needs a Claude login).</p>
 
 <main>
 <!-- BUILD -->
@@ -736,7 +739,7 @@ loadLocal();
 drawQuiz(); drawBuilder(); drawStage(); drawAllData(); route();
 
 (async () => {
-  if (!window.claude || !window.claude.use) { $('#dbnote').textContent = 'Live orders are kept in this browser only.'; return; }
+  if (!window.claude || !window.claude.use) { $('#offline').hidden = false; $('#dbnote').textContent = 'Live orders are kept in this browser only.'; return; }
   claude.use('sample').then(s => { sample = s; }, () => {});
   let d = null;
   try { d = await claude.use('db'); } catch (e) { d = null; }

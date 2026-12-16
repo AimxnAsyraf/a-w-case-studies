@@ -10,7 +10,7 @@ Student concept for an A&W Malaysia business case study. Not affiliated with A&W
 
 ## Prototype
 
-`float-lab/index.html` is a single-file web page. Open it in a browser to try it.
+`float-lab/index.html` is a single-file web page. Open it in a browser to try it, or use the public copy at https://aimxnasyraf.github.io/a-w-case-studies/ once GitHub Pages is switched on (Settings, Pages, deploy from the `main` branch, `/ (root)` folder).
 
 - **Build:** taste quiz, Float Matchmaker, four-part builder with a live price, a "Pair it with" step (coney dog, curly fries or waffle) that the AI also suggests, order code and share card
 - **Gallery:** combos customers have shared, with likes
