@@ -27,17 +27,12 @@ button,a,label.ck,.opt{cursor:pointer}
 .mark{font-family:Rubik,sans-serif;font-weight:900;font-size:26px;color:var(--br);text-decoration:none;letter-spacing:-.5px;justify-self:center;display:flex;align-items:center;gap:8px}
 .mark svg{width:26px;height:26px}
 .top .left{font-size:13px;color:var(--mute);line-height:1.3}
-.top .link3d{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;color:var(--br);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background-color .2s}
-.top .link3d:hover{border-color:var(--or);background:var(--cream)}
-.top .link3d svg{width:18px;height:18px;flex:none;color:var(--or2)}
-.top .link3d .l-short{display:none}
-@media(max-width:380px){.top .link3d .l-full{display:none}.top .link3d .l-short{display:inline}}
 .tabs{display:flex;gap:6px;justify-self:end}
 .tabs a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;color:var(--br);text-decoration:none;font-weight:600;transition:background-color .2s,color .2s}
 .tabs a:hover{background:var(--cream)}
 .tabs a[aria-current=page]{background:var(--or);color:#fff}
 .tabs svg,.bottom svg{width:20px;height:20px;flex:none}
-@media(max-width:860px){.tabs{display:none}.top .wrap{grid-template-columns:auto 1fr}.mark{justify-self:start;grid-row:1}.top .left{grid-column:2;text-align:right}.top .link3d{justify-self:end}}
+@media(max-width:860px){.tabs{display:none}.top .wrap{grid-template-columns:auto 1fr}.mark{justify-self:start;grid-row:1}.top .left{grid-column:2;text-align:right}}
 
 /* Bottom tab bar (phones) */
 .bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -2px 12px rgba(0,0,0,.08);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -70,9 +65,9 @@ body.onbuild{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 .pill:disabled{opacity:.6;cursor:wait}
 .show{position:relative;align-self:end;display:flex;justify-content:center;min-height:300px}
 .show::before{content:"";position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:min(340px,90%);aspect-ratio:1;border-radius:50%;background:#f58a59}
-.show svg{position:relative;width:min(240px,70%);height:auto;margin-bottom:-6px}
+.show svg,.show .flt{position:relative;width:min(240px,70%);height:auto;margin-bottom:-6px}
 .show .rib{position:absolute;top:8px;right:6%}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:0}.show svg{width:150px}.hero p{font-size:16px}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.show{min-height:0}.show svg,.show .flt{width:150px}.hero p{font-size:16px}}
 
 /* Ribbon tag */
 .rib{display:inline-block;font-family:"Roboto Slab",serif;font-weight:800;font-size:14px;color:#fff;background:var(--or);padding:4px 12px;transform:rotate(-4deg);box-shadow:var(--sh2);white-space:nowrap}
@@ -120,7 +115,7 @@ body.onbuild{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 .sum{position:sticky;top:80px}
 @media(max-width:860px){.sum{position:static}}
 .sum .glass{display:flex;justify-content:center;background:var(--cream);border-radius:16px;padding:10px 0 0;margin-bottom:12px}
-.sum .glass svg{width:110px;height:auto}
+.sum .glass svg,.sum .glass .flt{width:110px;height:auto}
 .sum h2{font-size:22px;text-transform:none}
 .lines{list-style:none;margin:10px 0;padding:0;font-size:15px}
 .lines li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
@@ -136,7 +131,7 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
 .msg:empty{display:none}
 .code{font-family:Rubik,sans-serif;font-weight:900;font-size:46px;letter-spacing:2px;color:var(--br);margin:2px 0}
 .share{background:var(--or);color:#fff;border-radius:18px;padding:16px;text-align:center;margin:14px 0;position:relative}
-.share svg{width:90px;height:auto}
+.share svg,.share .flt{width:90px;height:auto}
 .share h3{color:#fff;font-size:22px;margin:4px 0}
 .share p{margin:2px 0;font-size:14px}
 .row2{display:flex;flex-wrap:wrap;gap:8px}
@@ -154,7 +149,7 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
 .gi{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
 .gi .rib{position:absolute;top:-12px;left:12px}
 .gi .pic{display:flex;justify-content:center;background:var(--cream);border-radius:12px;padding-top:8px;margin-bottom:8px}
-.gi svg{width:70px;height:auto}
+.gi svg,.gi .flt{width:70px;height:auto}
 .gi h3{font-size:19px;text-transform:none}
 .gi p{margin:0;font-size:14px;color:var(--mute)}
 .gi .ghost{margin-top:10px;align-self:flex-start}
@@ -213,7 +208,7 @@ h3.ph{font-size:16px;text-transform:uppercase;margin:8px 0 0}
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="left link3d" href="https://aimxnasyraf.github.io/a-w-case-studies/scene/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span class="l-full">See the mug in 3D</span><span class="l-short">3D mug</span></a>
+    <span class="left" aria-hidden="true"></span>
     <a class="mark" href="#build" aria-label="Float Lab home">
       <svg viewBox="0 0 24 24" fill="none" stroke="#f26c31" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9z"/><path d="M8 8a4 4 0 0 1 8 0"/><path d="M14 2l-1 6"/></svg>
       Float Lab
@@ -463,8 +458,18 @@ let sample = null, db = null;
 const LK = 'floatlab-orders';
 let gid = 0;
 
-/* Glass picture */
+/* Glass picture: a render of the 3D float (float-lab/img, made by
+   scripts/render-floats.mjs). If the image can't load, the drawn SVG is used. */
+const pick = (part, id) => M[part].some(o => o.id === id) ? id : M[part][0].id;
 function glass(c) {
+  const k = {f: pick('float', c.f), b: pick('boost', c.b), c: pick('crown', c.c)};
+  return `<img class="flt" src="img/float-${k.f}-${k.b}-${k.c}.webp" width="220" height="360" alt="${esc(label(c))}" data-c="${esc(JSON.stringify(k))}">`;
+}
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t.classList && t.classList.contains('flt')) t.outerHTML = glassSvg(JSON.parse(t.dataset.c));
+}, true);
+function glassSvg(c) {
   const fl = find('float', c.f), bo = find('boost', c.b);
   const id = 'g' + (gid++);
   const bub = [[80,250,4],[132,290,3],[104,210,3],[146,236,4],[90,316,3],[124,262,2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".35"/>`).join('');

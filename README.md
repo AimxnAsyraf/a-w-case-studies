@@ -33,6 +33,14 @@ npm run preview  # serve the built dist/
 
 The mug is in `scene/src/Mug.jsx`; lights, camera and controls are in `scene/src/App.jsx`. Config is in `vite.config.js`.
 
+The float pictures on the Float Lab page (`float-lab/img/`, one per float, boost and crown combo) are rendered from this scene. Toppings are in `scene/src/Toppings.jsx`; add `?f=choc&b=milo&c=cream` to the scene URL to see one. To re-render all 24 after changing the scene, run `npm run dev` and then:
+
+```bash
+node scripts/render-floats.mjs http://localhost:5173/
+```
+
+The script needs Playwright with Chromium, which isn't a project dependency.
+
 Menu, prices and the 5,000 sample orders on the dashboard are assumptions made for the demo.
 
 ## Screenshots

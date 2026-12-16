@@ -4,6 +4,26 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import Mug, { HEIGHT } from './Mug.jsx'
+import Toppings from './Toppings.jsx'
+
+// ?f=van|choc&b=none|milo|gula|pandan&c=none|cream|biscuit turns the mug into
+// a float with those toppings. &shot=1 renders it on a transparent background
+// with a fixed camera, for the Float Lab images (scripts/render-floats.mjs).
+const params = new URLSearchParams(location.search)
+const FLOAT = params.has('f')
+  ? { float: params.get('f'), boost: params.get('b') || 'none', crown: params.get('c') || 'none' }
+  : null
+const SHOT = params.get('shot') === '1'
+if (SHOT) document.documentElement.style.setProperty('--bg', 'transparent')
+
+// Tells the render script the scene has drawn a few frames.
+function ReadyFlag() {
+  const n = useRef(0)
+  useFrame(() => {
+    if (++n.current === 30) window.__ready = true
+  })
+  return null
+}
 
 // Studio reflections built in code (no HDR download).
 function Studio() {
@@ -47,16 +67,17 @@ export default function App() {
     <Canvas
       shadows="variance"
       dpr={[1, 2]}
-      gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1 }}
-      camera={{ position: [0.9, 2.3, 9], fov: 30 }}
+      gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1 }}
+      camera={SHOT ? { position: [0.75, 4.3, 10.5], fov: 30 } : { position: [0.9, 2.3, 9], fov: 30 }}
+      onCreated={({ camera }) => SHOT && camera.lookAt(0.3, 2.3, 0)}
     >
-      <color attach="background" args={['#ffffff']} />
+      {!SHOT && <color attach="background" args={['#ffffff']} />}
       <Studio />
-      <Controls />
+      {SHOT ? <ReadyFlag /> : <Controls />}
 
       {/* Key light from the right throws the shadow to the left, as in the photo. */}
       <directionalLight
-        position={[6, 7, 3]}
+        position={SHOT ? [1.6, 10, 3] : [6, 7, 3]}
         intensity={2.2}
         castShadow
         shadow-mapSize={[2048, 2048]}
@@ -72,6 +93,7 @@ export default function App() {
       <ambientLight intensity={0.25} />
 
       <Mug />
+      {FLOAT && <Toppings {...FLOAT} />}
 
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <planeGeometry args={[40, 40]} />
