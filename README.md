@@ -22,7 +22,7 @@ Float Lab is stage 1 of a wider plan: the same AI engine later runs a Coney and 
 
 ## 3D scene (Vite + React Three Fiber)
 
-`scene/` is a separate Vite app using three.js and React Three Fiber. It starts with a turning root beer float. It does not change the GitHub Pages site above.
+`scene/` is a separate Vite app using three.js and React Three Fiber. It renders a frosted root beer mug with glass refraction, condensation, foam and a soft shadow; drag to orbit. All textures are drawn in code (`scene/src/textures.js`), so it uses no photos or logos. It does not change the GitHub Pages site above.
 
 ```bash
 npm install
@@ -31,7 +31,7 @@ npm run build    # production build to dist/
 npm run preview  # serve the built dist/
 ```
 
-Edit `scene/src/App.jsx` to change the scene. Config is in `vite.config.js`.
+The mug is in `scene/src/Mug.jsx`; lights, camera and controls are in `scene/src/App.jsx`. Config is in `vite.config.js`.
 
 Menu, prices and the 5,000 sample orders on the dashboard are assumptions made for the demo.
 
