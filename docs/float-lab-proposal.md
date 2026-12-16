@@ -19,6 +19,7 @@ Float Lab lets Malaysians build their own Root Beer Float, and uses AI to recomm
 
 - **Problem:** A&W's revenue fell 5.3% to RM194.8m and its pre-tax loss grew to RM21.6m in FY25, the year to 30 Jun 2025 ([Pan Malaysia Corp Annual Report 2025](https://pmcorporation.com.my/wp-content/uploads/2025/10/Pan-Malaysia-Corporation-Annual-Report-2025.pdf)). The brand is known for nostalgia but needs reasons for people to visit today.
 - **Idea:** customers mix a base, float, boost and crown. AI suggests a combo for each person, finds trending community combos, and turns the best into a monthly "Rakyat's Pick".
+- **Beyond floats:** the same AI engine extends to coneys, fries, waffles and full meals in stages (Section 2). The prototype already suggests a side with every float.
 - **USP:** Root beer is A&W's signature; no competitor has an equivalent drink to remix. CBTL's customisable "On The Rocks" shows Malaysians already share their own drink combos online ([Antara](https://en.antaranews.com/amp/news/435597/the-coffee-bean-tea-leaf-celebrates-63-years-with-make-it-yours)).
 - **Expected impact:** higher add-on revenue, more app users and free word-of-mouth. Figures come in Section 4, stated as assumptions.
 - **Ask:** an 8-week pilot in 5 outlets, measured against 5 similar outlets without Float Lab.
@@ -77,6 +78,24 @@ All three opportunities build on things only A&W owns: root beer, the drive-in a
 
 **Add yourself:** one line per opportunity on its main risk. Kenal Kereta needs cameras and only works at drive-in and drive-through outlets. Rooty AI needs strict safety limits for children.
 
+### Why start with floats, and where it goes next
+
+A floats-only menu is a fair concern. Float Lab is the first stage, not the whole idea: the taste quiz, Matchmaker, Trend Ranker and launch kit work on any menu item built from parts. A&W already launches mix-and-match items by hand, which shows the model fits its wider menu:
+
+- Milo Root Beer Float and Sichuan Mala Coney ([The Rakyat Post](https://www.therakyatpost.com/?p=410345), year not stated)
+- Peranakan sauce sold as an add-on for fries, onion rings and coney dogs ([Syioknya](https://www.syioknya.com/promotion/a-and-w-peranakan-sauce-combo-meals-new-menu-january-2026), Jan 2026)
+- BBQ Onion Ring burgers and RB Citrus ([EverydayOnSales](https://www.everydayonsales.com/910865/29-april-2026-onwards-aw-malaysia-when-classic-meets-cosmic-bbq-onion-ring-burgers-limited-time-promotion-across-malaysia/), from 29 Apr 2026)
+- RB-Lievable Wings in a house-made root beer sauce ([Syioknya](https://www.syioknya.com/promotion/a-and-w-rb-lievable-wings-rooty-wings-august-2026), Aug 2026 going by the page address)
+
+| Stage | What customers build | Why this order |
+| --- | --- | --- |
+| **1. Float Lab (pilot)** | Float: ice cream, boost, crown | Root beer is the one product rivals can't copy, and 4 simple parts are the easiest kitchen test |
+| **2. Coney and Fries Lab** | Coney sauce and toppings, fries dip | Paid sauce add-ons already exist (Peranakan sauce, Jan 2026) |
+| **3. Waffle Lab** | Waffle with ice cream and toppings | Reuses the float toppings (Milo, gula melaka, biscuit), so no new stock |
+| **4. Meal Matchmaker** | Main + side + float, matched to taste, time and weather | Turns a drink order into a full meal: the biggest spend gain |
+
+Sales by category (floats vs coneys vs burgers): **No data found**, so the gains from stages 2 to 4 are **Assumptions** until A&W shares its sales mix.
+
 ## 3. AI solution demonstration: Float Lab
 
 Float Lab is a build-your-own Root Beer Float menu on a QR-code web page, with AI doing three jobs. A working prototype shows all three: [Float Lab prototype](https://claude.ai/artifact/5L9uPD785nW5Zizc96WuWk).
@@ -121,26 +140,26 @@ Keep it to a few options so the kitchen stays fast. Starbucks cut its menu by ne
 
 ### What the prototype does
 
-- **Customer view:** taste quiz (texture, flavour, mood, weather), Float Matchmaker suggestion with a reason, 4-part builder with live price, name check, order code, share card and community gallery with likes.
-- **HQ dashboard:** float orders, add-on revenue, % of floats customised, live orders, trending combos, suggested Rakyat's Pick with an AI launch kit (name and menu description), and taste insights by time of day.
+- **Customer view:** taste quiz (texture, flavour, mood, weather), Float Matchmaker suggestion with a reason, 4-part builder with live price, a "Pair it with" step (coney dog, curly fries or waffle, with an optional Peranakan sauce or root beer glaze) that the Matchmaker also fills in, name check, order code, share card and community gallery with likes.
+- **HQ dashboard:** float orders, add-on revenue, % of floats customised, live orders, trending combos, suggested Rakyat's Pick with its best side and an AI launch kit (name and menu description), a "Make it a meal" stage 2 preview (% of floats with a side, side revenue, best pairings, sauce mix), and taste insights by time of day.
 - **AI:** Claude, running through a Claude artifact page on the presenter's account. If AI is unavailable, built-in rules take over and the page labels which one answered.
 - **Data:** about 5,000 made-up orders over 30 days (Assumption, labelled on the page), plus live orders placed during the demo.
 - **Labelling:** the page states it is a student concept, not affiliated with A&W, with no official logo.
 
 ![Float Lab customer view: orange Build Your Own Float banner, taste quiz card and the Your float order card with live price](../float-lab/screenshots/customer.png)
 
-Customer view: the taste quiz feeds the Float Matchmaker, and the glass and price change as parts are picked.
+Customer view: the taste quiz feeds the Float Matchmaker, which also suggests a side, and the glass and price change as parts are picked.
 
-![Float Lab HQ dashboard: KPI cards, trending combos, Rakyat's Pick card and taste insights](../float-lab/screenshots/hq.png)
+![Float Lab HQ dashboard: KPI cards, trending combos, Rakyat's Pick card and the Make it a meal card with best pairings](../float-lab/screenshots/hq.png)
 
-HQ dashboard with the 5,000 sample orders. Screenshots are from a test run with sample data.
+HQ dashboard with the 5,000 sample orders, including the "Make it a meal" card with best float-and-side pairings. Screenshots are from a test run with sample data.
 
 ### Demo script (3 minutes)
 
 1. Open the prototype on the projector. Ask a judge for their three quiz answers.
-2. Tap "Match me a float" and read out the AI's suggestion and reason.
+2. Tap "Match me a float" and read out the AI's suggestion, its reason and the side it pairs with.
 3. Tweak one part, name the combo after the judge and place the order. Show the order code and share card.
-4. Switch to the HQ dashboard: the judge's combo appears as a live order in trending combos.
+4. Switch to the HQ dashboard: the judge's combo appears as a live order in trending combos, and "Make it a meal" shows which sides sell best with which floats.
 5. Tap "Write launch kit" for Rakyat's Pick, then close on add-on revenue and % of floats customised.
 6. Backup: a short screen recording in the slides, in case the internet fails.
 
@@ -202,6 +221,15 @@ Test Float Lab in 5 outlets for 8 weeks against 5 similar outlets without it, th
 | Shared combos | Free word-of-mouth | 500 shared combos |
 | Order prep time | Kitchen copes | No more than 30 seconds slower |
 
+### After the pilot: from Float Lab to a full build-your-own menu
+
+Each stage starts only when the one before passes its targets, so the kitchen is never asked to change too much at once.
+
+- **Stage 2, Coney and Fries Lab:** starts once the pilot hits its spend-per-order target and prep time holds. Measure: % of floats ordered with a side (target 30%, Assumption).
+- **Stage 3, Waffle Lab:** reuses the float toppings; starts once stage 2 holds prep time.
+- **Stage 4, Meal Matchmaker:** the app and kiosks suggest a full meal nationwide. Measure: meal spend per order against control outlets.
+- **Same engine throughout:** each stage adds menu data to the quiz, Trend Ranker and launch kit; no new AI system is built.
+
 ### Key risks
 
 | Risk | Fix |
@@ -230,6 +258,8 @@ Four gaps have no public data and need labelled assumptions in the final proposa
 - A&W Malaysia's customer age and income mix: **No data found.**
 - Sales results for CBTL's "On The Rocks": **No data found** (only customer posts).
 - Cost to build Float Lab: **No data found**; get vendor quotes.
+- Sales split by category (floats, coneys, burgers, sides): **No data found.**
+- Official 2026 A&W Malaysia price list: **No data found**; side prices in the prototype are Assumptions.
 
 ### Sources
 
@@ -249,5 +279,8 @@ Four gaps have no public data and need labelled assumptions in the final proposa
 - [Fortune: Coca-Cola Y3000 made with AI](https://fortune.com/2023/09/12/coke-new-mystery-flavor-ai-coca-cola-no-sugar/) (12 Sep 2023)
 - [Asia Economy: Starbucks Korea My DT Pass](https://www.asiae.co.kr/en/article/2020120909521489670) (9 Dec 2020)
 - [Hype: Rooty birthdays at A&W PJ](https://hype.my/2019/178379/celebrate-awesomess-with-awesome-festival-happening-at-aw-pj/) (2019)
+- [Syioknya: A&W Peranakan sauce combo meals](https://www.syioknya.com/promotion/a-and-w-peranakan-sauce-combo-meals-new-menu-january-2026) (Jan 2026)
+- [EverydayOnSales: A&W BBQ Onion Ring burgers](https://www.everydayonsales.com/910865/29-april-2026-onwards-aw-malaysia-when-classic-meets-cosmic-bbq-onion-ring-burgers-limited-time-promotion-across-malaysia/) (from 29 Apr 2026)
+- [Syioknya: A&W RB-Lievable Wings](https://www.syioknya.com/promotion/a-and-w-rb-lievable-wings-rooty-wings-august-2026) (Aug 2026, from the page address)
 
 The KFC sale report (Nov 2026) came from a search result only and is not verified. Confirm it or remove it before you submit.

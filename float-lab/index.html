@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Float Lab prototype</title>
-<meta name="claude:search" content="A student concept prototype of a build-your-own Root Beer Float menu. Customers take a short taste quiz, get an AI-suggested combo, build their float from four parts with a live price, name it, order with a code and share it to a community gallery. An HQ dashboard shows trending combos, add-on revenue, taste insights and an AI launch kit. Fast-food style: white bar, bold uppercase headline on an orange panel, pill buttons, ribbon tags and a bottom tab bar on phones.">
+<meta name="claude:search" content="A student concept prototype of a build-your-own Root Beer Float menu. Customers take a short taste quiz, get an AI-suggested combo and a matching side (coney dog, curly fries or waffle), build their float from four parts with a live price, name it, order with a code and share it to a community gallery. An HQ dashboard shows trending combos, add-on revenue, best float-and-side pairings, taste insights and an AI launch kit. Fast-food style: white bar, bold uppercase headline on an orange panel, pill buttons, ribbon tags and a bottom tab bar on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rubik:wght@800;900&family=Roboto+Slab:wght@800&display=swap" rel="stylesheet">
@@ -187,6 +187,17 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
 .ins .v .bar{flex:1}
 .ins .v span{width:2.8em;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:480px){.ins{grid-template-columns:5.5em repeat(3,minmax(0,1fr));font-size:13px}.ins .v{flex-direction:column;align-items:stretch;gap:2px}.ins .v span{width:auto;text-align:left}}
+.pair{margin-top:8px;padding-top:22px;border-top:2px dashed var(--line);position:relative}
+.pair > .rib{position:absolute;top:-14px;left:0}
+.pair > h3{font-family:Rubik,sans-serif;font-size:22px;text-transform:uppercase;color:var(--br);margin:4px 0 0}
+.pair .sub{color:var(--mute);margin:4px 0 12px}
+.sideln{margin:4px 0 0;font-weight:600;color:var(--or2)}
+.sideln:empty{display:none}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.mini div{background:var(--cream);border-radius:14px;padding:10px 12px}
+.mini span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.mini strong{font-family:Rubik,sans-serif;font-weight:900;font-size:26px;color:var(--br)}
+h3.ph{font-size:16px;text-transform:uppercase;margin:8px 0 0}
 .foot{font-size:13px;color:var(--mute);padding-bottom:32px;margin:0}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
@@ -216,7 +227,7 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
     <div class="wrap">
       <div>
         <h1>Build your own float</h1>
-        <p>Root beer, your way. Take a 3-tap taste quiz and let the Float Matchmaker suggest your combo.</p>
+        <p>Root beer, your way. Take a 3-tap taste quiz and let the Float Matchmaker suggest your combo, plus a coney, fries or waffle to make it a meal.</p>
         <div class="cta">
           <button class="pill solid" id="toquiz">Take the taste quiz</button>
           <button class="pill line" id="tobuild">Build from scratch</button>
@@ -265,6 +276,7 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
       <div id="oform">
         <div class="glass" id="sglass"></div>
         <h2 id="cname">Classic RB Float</h2>
+        <p class="sideln" id="cside"></p>
         <ul class="lines" id="lines"></ul>
         <div class="total"><span>Total</span><b id="cprice">RM8.90</b></div>
         <label class="f" for="nm">Name your combo
@@ -335,13 +347,23 @@ label.ck input{width:22px;height:22px;accent-color:var(--or)}
           <div class="kit" id="kitout"></div>
         </div>
         <div class="card">
+          <span class="rib teal">Stage 2 preview</span>
+          <h2>Make it a meal</h2>
+          <p class="sub">Sides ordered with a float, from the "Pair it with" step.</p>
+          <div class="mini"><div><span>Floats with a side</span><strong id="p1"></strong></div><div><span>Side revenue</span><strong id="p2"></strong></div></div>
+          <h3 class="ph">Best pairings</h3>
+          <div id="pairs"></div>
+          <p class="status" id="dipmix"></p>
+          <p class="status">Next: the same quiz, ranker and launch kit run a Coney Lab, Fries Lab and Waffle Lab.</p>
+        </div>
+        <div class="card">
           <h2>Taste insights</h2>
           <p class="sub">Share of quiz answers by time of day.</p>
           <div class="ins" id="ins"></div>
         </div>
       </div>
     </div>
-    <p class="foot">Sample data: 5,000 made-up orders over 30 days, generated for this demo. Base price RM8.90, add-on prices and ingredient costs are assumptions. Live orders placed on the Build view are added on top. <span id="dbnote"></span></p>
+    <p class="foot">Sample data: 5,000 made-up orders over 30 days, generated for this demo. Base price RM8.90, add-on and side prices and ingredient costs are assumptions. Live orders placed on the Build view are added on top. <span id="dbnote"></span></p>
   </div>
 </section>
 </main>
@@ -363,7 +385,16 @@ const M = {
   boost: [{id:'none', n:'No boost', p:0, k:0, col:'#ffffff'}, {id:'milo', n:'Milo', p:1.5, k:.55, col:'#4a2e18'}, {id:'gula', n:'Gula melaka', p:1.5, k:.4, col:'#c0701f'}, {id:'pandan', n:'Pandan', p:1.5, k:.45, col:'#4f9a2e'}],
   crown: [{id:'none', n:'No crown', p:0, k:0, col:'#ffffff'}, {id:'cream', n:'Whipped cream', p:1, k:.3, col:'#fffaf2'}, {id:'biscuit', n:'Crushed biscuit', p:1.5, k:.6, col:'#2a1a12'}]
 };
+M.side = [{id:'none', n:'Just the float', p:0, col:'#ffffff'}, {id:'coney', n:'Coney dog', p:7.9, col:'#b5532a'}, {id:'fries', n:'Curly fries', p:4.9, col:'#e8a93a'}, {id:'waffle', n:'Waffle', p:5.9, col:'#d9a45f'}];
+M.dip = [{id:'none', n:'Classic', p:0, col:'#ffffff'}, {id:'peranakan', n:'Peranakan sauce', p:1, col:'#c8442a'}, {id:'rb', n:'Root beer glaze', p:1, col:'#5a2a12'}];
 const PARTS = [['float','Float'], ['boost','Boost'], ['crown','Crown']];
+const sideOf = c => (c && c.s) || 'none';
+const dipOf = c => sideOf(c) === 'coney' || sideOf(c) === 'fries' ? ((c && c.d) || 'none') : 'none';
+const sidePrice = c => find('side', sideOf(c)).p + find('dip', dipOf(c)).p;
+const total = c => price(c) + sidePrice(c);
+const sideLabel = c => { const sd = sideOf(c); if (sd === 'none') return ''; const d = dipOf(c); return find('side', sd).n + (d === 'rb' ? ' with root beer glaze' : d === 'peranakan' ? ' with Peranakan sauce' : ''); };
+const fullLabel = c => label(c) + (sideOf(c) !== 'none' ? ', with ' + sideLabel(c).replace(/^./, x => x.toLowerCase()) : '');
+const validSide = j => M.side.some(o => o.id === j.side) && (!j.dip || M.dip.some(o => o.id === j.dip));
 const find = (part, id) => M[part].find(o => o.id === id) || M[part][0];
 const key = c => c.f + '|' + c.b + '|' + c.c;
 const price = c => BASE + find('float', c.f).p + find('boost', c.b).p + find('crown', c.c).p;
@@ -383,6 +414,13 @@ const S = (() => {
   const r = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = w => { const x = r(); let s = 0; for (const [v, p] of w) { s += p; if (x < s) return v; } return w[w.length - 1][0]; };
   const bias = {Morning:[.35,.5,.25], Lunch:[.45,.55,.3], Afternoon:[.4,.45,.35], Evening:[.6,.6,.45], 'Late night':[.7,.65,.55]};
+  let a2 = 7;
+  const r2 = () => { a2 |= 0; a2 = a2 + 0x6D2B79F5 | 0; let t = Math.imul(a2 ^ a2 >>> 15, 1 | a2); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick2 = w => { const x = r2(); let s = 0; for (const [v, p] of w) { s += p; if (x < s) return v; } return w[w.length - 1][0]; };
+  const sideMix = {Morning:[['waffle',.5],['fries',.3],['coney',.2]], Lunch:[['coney',.5],['fries',.35],['waffle',.15]], Afternoon:[['waffle',.45],['fries',.35],['coney',.2]], Evening:[['coney',.45],['fries',.35],['waffle',.2]], 'Late night':[['fries',.45],['coney',.35],['waffle',.2]]};
+  const attach = {Morning:.22, Lunch:.42, Afternoon:.3, Evening:.4, 'Late night':.35};
+  const pairs = {}, dips = {none:0, peranakan:0, rb:0}, sides = {coney:0, fries:0, waffle:0};
+  let sideRev = 0;
   const combos = {}, quiz = {};
   DPS.forEach(d => quiz[d] = {n:0, rich:0, choc:0, bold:0});
   for (let i = 0; i < 5000; i++) {
@@ -400,12 +438,19 @@ const S = (() => {
     const o = combos[k] || (combos[k] = {f:c.f, b:c.b, c:c.c, orders:0, shares:0});
     o.orders++;
     if (r() < (addon(c) > 0 ? .09 : .01)) o.shares++;
+    if (r2() < attach[dp]) {
+      c.s = pick2(sideMix[dp]);
+      c.d = c.s === 'waffle' ? 'none' : pick2([['none',.6],['peranakan',.25],['rb',.15]]);
+      sides[c.s]++; if (c.s !== 'waffle') dips[c.d]++;
+      sideRev += sidePrice(c);
+      const pk = k + '#' + c.s; pairs[pk] = (pairs[pk] || 0) + 1;
+    }
   }
-  return {combos, quiz};
+  return {combos, quiz, pairs, dips, sides, sideRev};
 })();
 
 /* State */
-const st = {q:{taste:'rich', flav:'choc', adv:'safe'}, w:'Hot', c:{f:'choc', b:'milo', c:'cream'}, last:null, pick:null};
+const st = {q:{taste:'rich', flav:'choc', adv:'safe'}, w:'Hot', c:{f:'choc', b:'milo', c:'cream', s:'none', d:'none'}, last:null, pick:null};
 let live = [];
 let sample = null, db = null;
 const LK = 'floatlab-orders';
@@ -439,16 +484,21 @@ function glass(c) {
 /* Build view */
 function drawBuilder() {
   $('#builder').innerHTML = `<div class="part"><h3>Base</h3><div class="opts"><button class="opt" aria-pressed="true" disabled><span class="sw" style="background:#5a2a12"></span><strong>Root Beer</strong><span>Included</span></button></div></div>` +
-    PARTS.map(([part, nm]) => `<div class="part" role="group" aria-label="${nm}"><h3>${nm}</h3><div class="opts">${M[part].map(o => `<button class="opt" data-part="${part}" data-id="${o.id}" aria-pressed="${st.c[part[0]] === o.id}"><span class="sw" style="background:${o.col}"></span><strong>${esc(o.n)}</strong><span>${o.p ? '+' + RM(o.p) : 'Included'}</span></button>`).join('')}</div></div>`).join('');
+    PARTS.map(([part, nm]) => `<div class="part" role="group" aria-label="${nm}"><h3>${nm}</h3><div class="opts">${M[part].map(o => `<button class="opt" data-part="${part}" data-id="${o.id}" aria-pressed="${st.c[part[0]] === o.id}"><span class="sw" style="background:${o.col}"></span><strong>${esc(o.n)}</strong><span>${o.p ? '+' + RM(o.p) : 'Included'}</span></button>`).join('')}</div></div>`).join('') +
+    `<div class="pair"><span class="rib teal">Make it a meal</span><h3>Pair it with</h3><p class="sub">Optional. The Matchmaker suggests a side, or skip it.</p>` +
+    [['side','Side'], ['dip','Sauce']].filter(([part]) => part === 'side' || sideOf(st.c) === 'coney' || sideOf(st.c) === 'fries').map(([part, nm]) => `<div class="part" role="group" aria-label="${nm}"><h3>${nm}</h3><div class="opts">${M[part].map(o => `<button class="opt" data-part="${part}" data-id="${o.id}" aria-pressed="${(part === 'side' ? sideOf(st.c) : dipOf(st.c)) === o.id}"><span class="sw" style="background:${o.col}"></span><strong>${esc(o.n)}</strong><span>${o.p ? '+' + RM(o.p) : part === 'side' ? 'No side' : 'Included'}</span></button>`).join('')}</div></div>`).join('') + `</div>`;
 }
 function drawStage() {
   $('#glass').innerHTML = glass(st.c);
   $('#sglass').innerHTML = glass(st.c);
   $('#cname').textContent = label(st.c);
-  $('#cprice').textContent = RM(price(st.c));
-  $('#mname').textContent = label(st.c); $('#mprice').textContent = RM(price(st.c));
+  $('#cside').textContent = sideLabel(st.c) ? '+ ' + sideLabel(st.c) : '';
+  $('#cprice').textContent = RM(total(st.c));
+  $('#mname').textContent = fullLabel(st.c); $('#mprice').textContent = RM(total(st.c));
   const li = [['Root beer float', BASE]];
   PARTS.forEach(([part]) => { const o = find(part, st.c[part[0]]); if (o.p) li.push([`${o.n}`, o.p]); });
+  if (sideOf(st.c) !== 'none') li.push([find('side', sideOf(st.c)).n, find('side', sideOf(st.c)).p]);
+  if (dipOf(st.c) !== 'none') li.push([find('dip', dipOf(st.c)).n, find('dip', dipOf(st.c)).p]);
   $('#lines').innerHTML = li.map(([n, p]) => `<li><span>${esc(n)}</span><span>${RM(p)}</span></li>`).join('');
 }
 function drawQuiz() {
@@ -467,13 +517,17 @@ function rules(q, w, dp, hist) {
     const n = {}; hist.forEach(o => { const k = key(o); n[k] = (n[k] || 0) + 1; });
     const [k, cnt] = Object.entries(n).sort((a, b) => b[1] - a[1])[0];
     const [f, b, c] = k.split('|');
-    return {float:f, boost:b, crown:c, reason:`Your usual: ${label({f, b, c})}. You've ordered it ${cnt} time${cnt > 1 ? 's' : ''}.`};
+    const last = hist.filter(o => key(o) === k).pop() || {};
+    return {float:f, boost:b, crown:c, side:sideOf(last), dip:dipOf(last), reason:`Your usual: ${fullLabel({f, b, c, s:sideOf(last), d:dipOf(last)})}. You've ordered it ${cnt} time${cnt > 1 ? 's' : ''}.`};
   }
   const f = q.flav === 'choc' ? 'choc' : 'van';
   const b = q.flav === 'choc' ? 'milo' : q.adv === 'bold' ? 'pandan' : 'gula';
   const late = dp === 'Evening' || dp === 'Late night';
   const c = q.taste === 'rich' ? (w === 'Rainy' || late ? 'biscuit' : 'cream') : (q.adv === 'safe' ? 'none' : 'cream');
-  return {float:f, boost:b, crown:c, reason:`Made for a ${w.toLowerCase()} ${dp.toLowerCase()}: ${q.flav === 'choc' ? 'chocolatey' : 'local flavour'}, ${q.taste === 'rich' ? 'rich and creamy' : 'light and fizzy'}${q.adv === 'bold' ? ', with a twist' : ''}.`};
+  const side = w === 'Rainy' || dp === 'Lunch' || dp === 'Evening' ? 'coney' : dp === 'Late night' ? 'fries' : 'waffle';
+  const dip = side === 'waffle' ? 'none' : q.adv === 'bold' ? 'peranakan' : 'none';
+  const sideWhy = side === 'coney' ? 'a warm coney dog to make it a meal' : side === 'fries' ? 'curly fries to share' : 'a waffle for a sweet treat';
+  return {float:f, boost:b, crown:c, side, dip, reason:`Made for a ${w.toLowerCase()} ${dp.toLowerCase()}: ${q.flav === 'choc' ? 'chocolatey' : 'local flavour'}, ${q.taste === 'rich' ? 'rich and creamy' : 'light and fizzy'}${q.adv === 'bold' ? ', with a twist' : ''}. Pair it with ${sideWhy}.`};
 }
 async function match() {
   const btn = $('#match'); btn.disabled = true; btn.textContent = 'Matching...';
@@ -481,21 +535,22 @@ async function match() {
   const dp = dpOf(new Date().getHours()), hist = myHistory();
   let res = null, src = 'Suggested by offline rules';
   if (sample) {
-    const past = hist.length ? hist.slice(-5).map(o => `${o.f}/${o.b}/${o.c}`).join(', ') : 'none';
+    const past = hist.length ? hist.slice(-5).map(o => `${o.f}/${o.b}/${o.c}/${sideOf(o)}/${dipOf(o)}`).join(', ') : 'none';
     const prompt = `You are the Float Matchmaker for a build-your-own Root Beer Float in Malaysia (a student concept).
 Pick ONE combo from this menu for the customer.
 Menu ids: float = van (Vanilla), choc (Chocolate, +RM1). boost = none, milo (Milo, +RM1.50), gula (Gula melaka, +RM1.50), pandan (Pandan, +RM1.50). crown = none, cream (Whipped cream, +RM1), biscuit (Crushed biscuit, +RM1.50).
+Also suggest ONE side to make it a meal: side = none, coney (Coney dog, +RM7.90), fries (Curly fries, +RM4.90), waffle (Waffle, +RM5.90). dip (only for coney or fries) = none (classic), peranakan (Peranakan sauce, +RM1), rb (Root beer glaze, +RM1).
 Customer quiz: texture = ${st.q.taste === 'rich' ? 'rich and creamy' : 'light and fizzy'}; flavour = ${st.q.flav === 'choc' ? 'chocolatey' : 'local flavours'}; mood = ${st.q.adv === 'safe' ? 'keep it classic' : 'surprise me'}.
-Time of day: ${dp}. Weather: ${st.w}. Past orders (float/boost/crown): ${past}.
+Time of day: ${dp}. Weather: ${st.w}. Past orders (float/boost/crown/side/dip): ${past}.
 If the mood is "keep it classic" and there are past orders, lean toward their favourite.
-Reply with only JSON like {"float":"choc","boost":"milo","crown":"cream","reason":"one friendly sentence, under 25 words, plain English, no emoji"}`;
+Reply with only JSON like {"float":"choc","boost":"milo","crown":"cream","side":"coney","dip":"none","reason":"one or two friendly sentences, under 35 words, plain English, no emoji, mention the side"}`;
     try {
       const j = await sample.json(prompt, {modelTier:'quick'});
-      if (validCombo(j)) { res = j; src = 'Suggested by Claude AI'; }
+      if (validCombo(j)) { if (!validSide(j)) { j.side = 'none'; j.dip = 'none'; } res = j; src = 'Suggested by Claude AI'; }
     } catch (e) { /* fall back to rules */ }
   }
   if (!res) res = rules(st.q, st.w, dp, hist);
-  st.c = {f:res.float, b:res.boost, c:res.crown};
+  st.c = {f:res.float, b:res.boost, c:res.crown, s:res.side || 'none', d:res.dip || 'none'};
   drawBuilder(); drawStage();
   $('#why').textContent = String(res.reason || '').slice(0, 200);
   $('#src').textContent = src;
@@ -535,15 +590,15 @@ async function placeOrder() {
   }
   const now = new Date();
   const code = 'FL-' + String(100 + Math.floor(Math.random() * 900)) + 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)];
-  const o = {id: 'o' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 6), code, f:st.c.f, b:st.c.b, c:st.c.c,
+  const o = {id: 'o' + now.getTime().toString(36) + Math.random().toString(36).slice(2, 6), code, f:st.c.f, b:st.c.b, c:st.c.c, s:sideOf(st.c), d:dipOf(st.c), side: +sidePrice(st.c).toFixed(2),
     name: name || label(st.c), shared, likes:0, ph: phone ? hash(phone) : '', credit: phone ? '•••• ' + phone.slice(-4) : '',
-    price: +price(st.c).toFixed(2), addon: +addon(st.c).toFixed(2), quiz: {...st.q}, dp: dpOf(now.getHours()), t: now.getTime()};
+    price: +total(st.c).toFixed(2), addon: +addon(st.c).toFixed(2), quiz: {...st.q}, dp: dpOf(now.getHours()), t: now.getTime()};
   await save(o);
   btn.disabled = false; btn.textContent = 'Place order';
   st.last = o;
   $('#rcode').textContent = code;
-  $('#rinfo').textContent = `${label(o)} · ${RM(o.price)}. Pay at the counter.${o.credit ? ' Saved to ' + o.credit + '.' : ''}`;
-  $('#rcard').innerHTML = `${glass(o)}<h3>${esc(o.name)}</h3><p>${esc(label(o))}</p><p>Root beer float, made my way at Float Lab</p>${o.credit ? `<p>Created by ${esc(o.credit)}</p>` : ''}`;
+  $('#rinfo').textContent = `${fullLabel(o)} · ${RM(o.price)}. Pay at the counter.${o.credit ? ' Saved to ' + o.credit + '.' : ''}`;
+  $('#rcard').innerHTML = `${glass(o)}<h3>${esc(o.name)}</h3><p>${esc(label(o))}</p>${sideOf(o) !== 'none' ? `<p>+ ${esc(sideLabel(o))}</p>` : ''}<p>Root beer float, made my way at Float Lab</p>${o.credit ? `<p>Created by ${esc(o.credit)}</p>` : ''}`;
   $('#cmsg').textContent = '';
   $('#oform').hidden = true; $('#result').hidden = false; syncBar();
   $('#result').closest('.sum').scrollIntoView({behavior:smooth(), block:'start'});
@@ -568,7 +623,7 @@ async function like(id) {
 
 function drawGallery() {
   const g = live.filter(o => o.shared).sort((a, b) => (b.likes || 0) - (a.likes || 0) || b.t - a.t).slice(0, 24);
-  $('#gal').innerHTML = g.length ? g.map((o, i) => `<div class="gi">${i === 0 && (o.likes || 0) > 0 ? '<span class="rib">Most liked</span>' : ''}<div class="pic">${glass(o)}</div><h3>${esc(o.name)}</h3><p>${esc(label(o))} · ${RM(Number(o.price) || price(o))}</p>${o.credit ? `<p>by ${esc(o.credit)}</p>` : ''}<button class="ghost" data-like="${esc(o.id)}" aria-label="Like ${esc(o.name)}, ${Number(o.likes) || 0} likes">Like · ${Number(o.likes) || 0}</button></div>`).join('')
+  $('#gal').innerHTML = g.length ? g.map((o, i) => `<div class="gi">${i === 0 && (o.likes || 0) > 0 ? '<span class="rib">Most liked</span>' : ''}<div class="pic">${glass(o)}</div><h3>${esc(o.name)}</h3><p>${esc(label(o))} · ${RM(Number(o.price) || total(o))}</p>${sideOf(o) !== 'none' ? `<p>+ ${esc(sideLabel(o))}</p>` : ''}${o.credit ? `<p>by ${esc(o.credit)}</p>` : ''}<button class="ghost" data-like="${esc(o.id)}" aria-label="Like ${esc(o.name)}, ${Number(o.likes) || 0} likes">Like · ${Number(o.likes) || 0}</button></div>`).join('')
     : '<div class="empty" style="grid-column:1/-1"><p>No shared combos yet. Build one and tick "Share to the community gallery" to be the first.</p><a class="pill or" href="#build">Build a float</a></div>';
 }
 
@@ -598,7 +653,19 @@ function drawHQ() {
   const pick = rows.find(r => addon(r) > 0);
   st.pick = pick;
   $('#pname').textContent = label(pick);
-  $('#pstats').textContent = `${pick.orders.toLocaleString('en-MY')} orders, ${pick.shares} shares and likes, ${Math.round(margin(pick) * 100)}% margin, ${RM(price(pick))}. Excludes the classic float.`;
+  const pairs = {...S.pairs}, dips = {...S.dips}, sides = {...S.sides};
+  let sideRev = S.sideRev, withSide = Object.values(S.sides).reduce((a, b) => a + b, 0);
+  live.forEach(o => { const sd = sideOf(o); if (sd === 'none') return; withSide++; sides[sd] = (sides[sd] || 0) + 1; sideRev += sidePrice(o); if (sd !== 'waffle') dips[dipOf(o)]++; const pk = key(o) + '#' + sd; pairs[pk] = (pairs[pk] || 0) + 1; });
+  const pickKey = key(pick);
+  const bestSide = Object.entries(pairs).filter(([k]) => k.startsWith(pickKey + '#')).sort((a, b) => b[1] - a[1])[0];
+  pick.best = bestSide ? bestSide[0].split('#')[1] : 'none';
+  $('#pstats').textContent = `${pick.orders.toLocaleString('en-MY')} orders, ${pick.shares} shares and likes, ${Math.round(margin(pick) * 100)}% margin, ${RM(price(pick))}.${pick.best !== 'none' ? ' Best with: ' + find('side', pick.best).n.toLowerCase() + '.' : ''} Excludes the classic float.`;
+  $('#p1').textContent = Math.round(withSide / tot * 100) + '%';
+  $('#p2').textContent = 'RM' + Math.round(sideRev).toLocaleString('en-MY');
+  const topP = Object.entries(pairs).sort((a, b) => b[1] - a[1]).slice(0, 5), maxP = topP.length ? topP[0][1] : 1;
+  $('#pairs').innerHTML = topP.map(([k, n]) => { const [fk, sd] = k.split('#'); const [f, b, c] = fk.split('|'); return `<div class="tr"><div class="t"><span>${esc(label({f, b, c}))} + ${esc(find('side', sd).n.toLowerCase())}</span><span>${n.toLocaleString('en-MY')}</span></div><div class="bar"><i style="width:${(n / maxP * 100).toFixed(1)}%"></i></div></div>`; }).join('');
+  const dt = dips.none + dips.peranakan + dips.rb || 1;
+  $('#dipmix').textContent = `Sauce on coneys and fries: classic ${Math.round(dips.none / dt * 100)}%, Peranakan ${Math.round(dips.peranakan / dt * 100)}%, root beer glaze ${Math.round(dips.rb / dt * 100)}%.`;
   const qz = {};
   DPS.forEach(d => qz[d] = {...S.quiz[d]});
   live.forEach(o => { const q = qz[o.dp]; if (!q || !o.quiz) return; q.n++; q.rich += o.quiz.taste === 'rich'; q.choc += o.quiz.flav === 'choc'; q.bold += o.quiz.adv === 'bold'; });
@@ -614,14 +681,14 @@ async function launchKit() {
   if (sample) {
     try {
       const j = await sample.json(`Write a launch kit for this month's "Rakyat's Pick", a customer-created Root Beer Float in Malaysia (student concept).
-Combo: root beer, ${find('float', p.f).n.toLowerCase()} ice cream, boost: ${find('boost', p.b).n}, crown: ${find('crown', p.c).n}. Price ${RM(price(p))}. This month: ${p.orders} orders, ${p.shares} shares and likes.
+Combo: root beer, ${find('float', p.f).n.toLowerCase()} ice cream, boost: ${find('boost', p.b).n}, crown: ${find('crown', p.c).n}. Price ${RM(price(p))}. This month: ${p.orders} orders, ${p.shares} shares and likes.${p.best && p.best !== 'none' ? ' Most often ordered with: ' + find('side', p.best).n + '.' : ''}
 Reply with only JSON like {"name":"catchy menu name, under 28 characters","description":"menu description, one or two sentences, under 30 words, warm and local, no emoji"}`, {modelTier:'quick', cache:false});
       if (j && j.name && j.description) { res = {name:String(j.name).slice(0, 40), description:String(j.description).slice(0, 260)}; src = 'Written by Claude AI'; }
     } catch (e) { /* fall back */ }
   }
   if (!res) {
     const b = find('boost', p.b).n, cr = find('crown', p.c);
-    res = {name:`Rakyat's ${p.b === 'none' ? 'Classic' : b} ${cr.id === 'none' ? 'Float' : 'Crown'}`, description:`Ice-cold root beer, ${find('float', p.f).n.toLowerCase()} ice cream${p.b !== 'none' ? ', ' + (p.b === 'gula' ? 'gula melaka' : b) : ''}${cr.id !== 'none' ? ' and ' + cr.n.toLowerCase() : ''}. Created by customers, voted in by ${p.orders.toLocaleString('en-MY')} orders this month.`};
+    res = {name:`Rakyat's ${p.b === 'none' ? 'Classic' : b} ${cr.id === 'none' ? 'Float' : 'Crown'}`, description:`Ice-cold root beer, ${find('float', p.f).n.toLowerCase()} ice cream${p.b !== 'none' ? ', ' + (p.b === 'gula' ? 'gula melaka' : b) : ''}${cr.id !== 'none' ? ' and ' + cr.n.toLowerCase() : ''}. Created by customers, voted in by ${p.orders.toLocaleString('en-MY')} orders this month.${p.best && p.best !== 'none' ? ' Best with a ' + find('side', p.best).n.toLowerCase() + '.' : ''}`};
   }
   out.innerHTML = `<h3>${esc(res.name)}</h3><p>${esc(res.description)}</p>`;
   $('#ksrc').textContent = src;
@@ -658,7 +725,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'kit') launchKit();
   else if (t.id === 'again') { $('#result').hidden = true; $('#oform').hidden = false; syncBar(); $('#nm').value = ''; $('#aiwhy').hidden = true; $('#herorib').textContent = ''; $('#match').textContent = 'Match me a float'; window.scrollTo({top:0, behavior:smooth()}); }
   else if (t.id === 'copy' && st.last) {
-    const o = st.last, txt = `I made "${o.name}" at Float Lab: root beer + ${label(o)}. Order code ${o.code}.`;
+    const o = st.last, txt = `I made "${o.name}" at Float Lab: root beer + ${fullLabel(o)}. Order code ${o.code}.`;
     navigator.clipboard.writeText(txt).then(() => { $('#cmsg').textContent = 'Copied. Paste it into WhatsApp or Instagram.'; }, () => { $('#cmsg').textContent = txt; });
   }
 });

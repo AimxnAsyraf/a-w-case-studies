@@ -12,11 +12,13 @@ Student concept for an A&W Malaysia business case study. Not affiliated with A&W
 
 `float-lab/index.html` is a single-file web page. Open it in a browser to try it.
 
-- **Build:** taste quiz, Float Matchmaker, four-part builder with a live price, order code and share card
+- **Build:** taste quiz, Float Matchmaker, four-part builder with a live price, a "Pair it with" step (coney dog, curly fries or waffle) that the AI also suggests, order code and share card
 - **Gallery:** combos customers have shared, with likes
-- **HQ dashboard:** trending combos, add-on revenue, Rakyat's Pick with launch kit, taste insights by time of day
+- **HQ dashboard:** trending combos, add-on revenue, Rakyat's Pick with launch kit, a "Make it a meal" card with best float-and-side pairings, taste insights by time of day
 
 Opened as a plain file, it uses rule-based fallbacks for the AI steps and keeps orders in the browser. When it runs as a Claude artifact, it calls Claude for the AI steps and saves live orders. Live version: https://claude.ai/artifact/5L9uPD785nW5Zizc96WuWk
+
+Float Lab is stage 1 of a wider plan: the same AI engine later runs a Coney and Fries Lab, a Waffle Lab and a full Meal Matchmaker (see the proposal).
 
 Menu, prices and the 5,000 sample orders on the dashboard are assumptions made for the demo.
 
